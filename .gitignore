@@ -1,0 +1,12 @@
+Projects/
+.venv/
+__pycache__/
+*.pyc
+*.onnx
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.zip
+.env*
+*.log
