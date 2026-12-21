@@ -13,3 +13,7 @@ A local transcript-based editor for talking-head videos and podcasts. Cut pauses
 Import a video with audio. Review yellow words before proceeding. Use **Auto highlight** to add suggestions alongside existing highlights or start fresh. Preview the scene and typography together before applying them. External visuals use the speaker footage until you supply media on Page 2.
 
 Project files, local edits, exports, model weights and credentials stay outside version control. Back up the Projects folder separately. The repository includes stock metadata and links only. Account-linked preview videos and project-specific recommendations are omitted. License footage separately before use. Search and remote thumbnails require internet access.
+
+## Cutroom 2.0.0
+
+Use the moon or sun button to change appearance. The editor remembers the choice in the current browser origin. The updated interface uses system fonts and leaves rendered typography presets unchanged. Keep design.css beside Studio.py when moving the editor. Existing Cutroom projects can be opened by setting CUT_HOME to their Projects directory. Edit a project in only one version at a time.

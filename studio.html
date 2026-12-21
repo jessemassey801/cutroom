@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cutroom • Video editor</title>
-<style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cutroom 2 · Video editor</title>
+<style>@layer legacy {
 *{box-sizing:border-box}body{margin:0;font:14px/1.5 "Segoe UI",sans-serif;color:#e7ecee;background:#101416;color-scheme:dark}nav,header,.row,.tabs,.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav,header{padding:14px 2vw;border-bottom:1px solid #30373b}nav{background:#161b1e}nav strong{font-size:21px;letter-spacing:-.8px;margin-right:15px}nav strong:before{content:'◩';color:#bcf578;margin-right:10px}header{padding-block:9px;justify-content:center;gap:14px}button,.btn,select,input,textarea{color:inherit;background:#232b30;border:1px solid #38444a;padding:9px 13px;border-radius:8px;font:inherit;max-width:100%}select{max-width:32vw}button,.btn{font-weight:600;cursor:pointer;text-decoration:none;font-size:13px}button:hover,.btn:hover,button.on{color:#c3f68d;border-color:#94c75c;background:#253524}button.primary,.primary{background:#bcf578;color:#182316;border-color:transparent}button:disabled{opacity:.45;cursor:wait}header button{background:none;border-color:transparent;color:#a7b3b9;padding:9px 21px}.push{margin-left:auto}#status{color:#b3c3c9;font-size:13px;max-width:43vw;overflow-wrap:anywhere}#status.err{color:#ffab91}main{display:grid;gap:12px;padding:14px;grid-template-columns:1.05fr 1.6fr .83fr;height:calc(100dvh - 130px)}main.duo{grid-template-columns:1.25fr 1fr}main.review{grid-template-columns:1.7fr 1fr}section,article{background:#191f22;border:1px solid #30393e;border-radius:14px;padding:20px;overflow:auto;min-width:0}article{background:#20282c;margin-top:14px;border-radius:10px;padding:14px}h1,h2,h3{line-height:1.2;letter-spacing:-.03em;margin:6px 0 15px}h1{font-size:28px}h2{font-size:21px}h3{font-size:17px}small,label{font-size:12px;color:#adbac0}small{color:#b6e787;text-transform:uppercase;font-weight:700;letter-spacing:1.2px}p{color:#adbcc3;margin:8px 0 14px;overflow-wrap:anywhere}a{color:#c2ee96}video,img{max-width:100%;background:#090b0c;object-fit:contain;border-radius:9px}video#player{display:block;width:100%;max-height:49vh;aspect-ratio:16/9;margin:10px 0}audio{width:100%}#script,.context{font:18px/1.95 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}#script span{cursor:pointer;border-radius:3px}#script span:hover,.current{box-shadow:0 2px #c0fe83}.cut{color:#829199;text-decoration:line-through}.flag{background:#59441c;color:#ffdf83}.assigned{background:#255449}.sel,mark,::selection{color:#142111;background:#c3f591}.toolbar{position:sticky;top:-20px;z-index:1;background:#191f22;padding:12px 0}.toolbar button,.tabs button{padding:6px 9px}.good{color:#aff58d}.bad{color:#ffad9f}textarea,input[type=text],input:not([type]){width:100%;margin:6px 0}textarea{resize:vertical;min-height:70px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.grid article{margin:0}.grid video,.grid img,.asset{width:100%;height:150px}.grid b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.grid p{font-size:12px}.drop{border:1px dashed #557163;padding:13px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}.context{max-height:240px;overflow:auto;font-size:16px}hr{border:none;border-bottom:1px solid #374147;margin:20px 0}.welcome{grid-column:1/-1;width:min(690px,96%);margin:auto;padding:48px}#quote{overflow-wrap:anywhere;max-height:110px;overflow:auto}.rule{display:block;height:6px;background:#324138;border-radius:9px;margin:14px 0}.rule i{display:block;background:#baf385;height:100%;border-radius:9px}form input{flex:1;min-width:0}.ref{width:100%;height:110px;cursor:grab}article .row+input{margin-top:12px}#veil{display:none;position:fixed;inset:0;z-index:5;background:#101416e8;place-items:center;text-align:center}#veil div{max-width:520px}progress{accent-color:#bcf578;width:260px}
 @media(max-width:960px){main,main.duo,main.review{height:auto;display:flex;flex-direction:column}header button{padding:7px}section{max-height:85vh}#status{max-width:90vw}main:not(.duo):not(.review) section:nth-child(2){order:-1}}
 #cut,#cut:hover{color:#ffad9f;border-color:#874a4c;background:#39232b}
@@ -80,7 +80,7 @@
 @media(max-width:1100px){#autoReview .autoItem{grid-template-columns:1fr 1fr auto}#autoReview .autoItem>label:first-child{grid-column:1/-1}}
 @media(max-width:770px){.watching #pairGrid{display:flex;flex-direction:column-reverse}#pairVideo{max-height:23vh}#autoReview.watching #autoList{max-height:26vh}#autoReview{padding:12px}#autoReview .autoItem{gap:6px}}
 #script .uncertain{border-bottom:2px dotted #aeafff}
-</style><style>
+}</style><style>@layer legacy {
 body.first{background:#0e1823;color:#eff6ff;--blue:#8cc7ff;--line:#2c4052}
 .first nav{background:#1a344c;border:0;padding:14px 3.5vw 5px;gap:12px}
 .first nav strong{display:none}
@@ -156,9 +156,9 @@ body.first{background:#0e1823;color:#eff6ff;--blue:#8cc7ff;--line:#2c4052}
  .first #filters{gap:4px}
  .first #filters button{font-size:10px;padding:5px 6px}
 }
-</style>
+}</style>
 
-<style>
+<style>@layer legacy {
 #projects{max-width:38vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;font-weight:600}
 .first #projects{padding:0;max-width:58vw}
 #videos{display:inline-flex;align-items:center;gap:8px;background:#253f57;color:#e2f2ff;border:1px solid #527290;white-space:nowrap}
@@ -186,9 +186,9 @@ body.first{background:#0e1823;color:#eff6ff;--blue:#8cc7ff;--line:#2c4052}
 #picker #menuError{color:#ffb3ac;overflow-wrap:anywhere}
 #picker .footer{margin-top:18px;justify-content:flex-end}
 @media(max-width:690px){.first #projects{order:-1;max-width:100%;width:100%}.pickOpen img{width:62px;height:52px}#picker{padding:14px}}
-</style>
+}</style>
 
-<style>.first #cards .sceneTile{position:relative;min-width:0}
+<style>@layer legacy {.first #cards .sceneTile{position:relative;min-width:0}
 .first #cards .sceneTile>button[data-name]{display:block;width:100%}
 .first #cards .sceneTile.pinned .pic{outline:2px solid #efc673}
 .first #cards .pinButton{display:grid;place-items:center;position:absolute;right:5px;top:5px;width:22px;height:22px;background:#0a1829db;color:#fff;border:1px solid #ffffff52;box-shadow:0 2px 4px #0003;border-radius:50%;cursor:pointer;transition:background .15s,color .15s}
@@ -201,8 +201,8 @@ body.first{background:#0e1823;color:#eff6ff;--blue:#8cc7ff;--line:#2c4052}
 .first #pinnedFilter.on{color:#ffdf95;border-color:#deb75e;background:#44371b}
 .first #cards .noPins{grid-column:1/-1;margin:8px 0;padding:19px 14px;border:1px dashed #506477;border-radius:9px;text-align:center}
 @container (max-width:420px){.first #cards .pinButton{width:20px;height:20px;top:4px;right:4px}.first #cards .pinButton svg{width:12px;height:12px}}
-</style>
-<style>
+}</style>
+<style>@layer legacy {
 .first #sourceBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#0e1b29;border:1px solid #39556d;border-radius:12px;overflow:hidden;margin:14px 0 18px}
 .first #sourceBar button{display:flex;flex-direction:column;align-items:center;gap:8px;background:transparent;border:0;border-radius:0;min-width:0;padding:15px 3px;color:#edf5ff;font:600 13px/1.25 "Segoe UI",sans-serif;cursor:pointer}
 .first #sourceBar button+button{border-left:1px solid #31465b}
@@ -215,9 +215,9 @@ body.first{background:#0e1823;color:#eff6ff;--blue:#8cc7ff;--line:#2c4052}
 .first #filters{margin:10px 0 15px}
 @container(max-width:475px){.first #sourceBar button{font-size:11.5px;padding:12px 2px}.first #sourceBar svg{width:23px;height:23px}}
 @container(max-width:355px){.first #sourceBar button{font-size:10.5px}}
-</style>
+}</style>
 <dialog id="picker" aria-labelledby="pickerTitle"></dialog>
-<style>
+<style>@layer legacy {
 .first #cards .pic.typeCover{aspect-ratio:9/16}
 .pinOriginal{font:500 11px/1.7 "Segoe UI";color:#a5c8ec;text-decoration:none}
 .pinOriginal:hover{text-decoration:underline}
@@ -225,12 +225,12 @@ body.first{background:#0e1823;color:#eff6ff;--blue:#8cc7ff;--line:#2c4052}
 .typeDialog canvas{display:block;max-width:100%;max-height:38vh;margin:0 auto 12px;border-radius:8px}
 .typeDialog::backdrop{background:#030912cd}
 .typeDialog textarea{display:block;margin-top:5px}
-</style><style>
+}</style><style>@layer legacy {
 #neonColors [role=group]{gap:10px;padding:4px 3px}
 #neonColors button{width:28px;height:28px;min-width:0;border:1px solid #ffffff38;border-radius:50%;padding:0}
 #neonColors button[aria-pressed=true]{outline:2px solid white;outline-offset:3px}
 #neonColors button:hover{transform:scale(1.09)}
-</style><style>
+}</style><style>@layer legacy {
 #script [data-mark]::before{content:attr(data-mark);display:inline-grid;place-items:center;box-sizing:border-box;width:25px;height:25px;font:800 13px/1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;background:#fff;color:#071321;border:2px solid #071321;border-radius:50%;margin-right:5px;vertical-align:middle;white-space:nowrap}
 #script [data-mark][data-long]::before{width:31px;height:31px;font-size:11px}
 #highlightNav{display:flex;gap:5px;overflow:auto;padding:5px 0}
@@ -242,7 +242,7 @@ body.first{background:#0e1823;color:#eff6ff;--blue:#8cc7ff;--line:#2c4052}
 .layerGroup button+button{border-radius:0 7px 7px 0;border-left:0}
 .layerGroup button+button:hover{color:#ffaba3}
 #stylePreview .asset{max-height:115px;object-fit:contain}
-</style><style>
+}</style><style>@layer legacy {
 #script [data-mark]::before{box-sizing:border-box;width:23px;height:23px;border:0;background:#f7fbff;color:#10263b;font:700 12px/1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;vertical-align:1px;box-shadow:0 0 0 2px #112334;margin:0 8px 0 2px}
 #script [data-mark].sel::before{background:#82f1d0;color:#072d2a;box-shadow:0 0 0 2px #0f3035}
 #script [data-mark][data-long]::before{width:29px;height:29px;font-size:11px}
@@ -271,7 +271,7 @@ body.first{background:#0e1823;color:#eff6ff;--blue:#8cc7ff;--line:#2c4052}
 #selection #note{background:#0e1d2b;border:1px solid #304d63;font-size:13px;min-width:120px;padding:8px 10px}
 #selection #saveNote,#selection #markWords{background:#244459;color:#def4ff;border:1px solid #3b627b;padding:8px 12px}
 #stylePreview .asset{border:1px solid #304659;margin:0 0 6px}
-</style><style>
+}</style><style>@layer legacy {
 .neonModes{display:flex;background:#0e1b29;padding:3px;border-radius:9px;gap:3px}
 .neonModes button{flex:1;background:none;color:#bdd0df;border:0;font-weight:600;padding:7px}
 .neonModes button[aria-pressed=true]{background:#2a5068;color:#e7f7ff}
@@ -288,7 +288,7 @@ body.first{background:#0e1823;color:#eff6ff;--blue:#8cc7ff;--line:#2c4052}
 .wordPair select{flex:1;min-width:0}
 .typeDialog .wordPair input{flex:1.45;min-width:0;max-width:100%;padding:6px 8px;font-size:13px;margin:0}
 .typeDialog:has(#topicChoices) canvas{max-height:29vh}
-</style><style>
+}</style><style>@layer legacy {
 .manualCard{display:grid;grid-template-columns:auto 1fr auto;gap:7px 10px;align-items:center;text-align:left;width:100%;padding:13px 15px;margin:9px 0;border:1px solid #354755;background:#182631;border-radius:11px}
 .manualCard strong{color:#9cc8eb;font-variant-numeric:tabular-nums}
 .manualCard span{color:#b7cde0;font-weight:600}
@@ -301,7 +301,7 @@ body.first{background:#0e1823;color:#eff6ff;--blue:#8cc7ff;--line:#2c4052}
 #details #quote{margin:10px 0;line-height:1.45;overflow-wrap:anywhere}
 #manualPreview .asset{height:clamp(140px,30vh,330px);margin-bottom:10px}
 #details #web[hidden]{display:none}
-</style><style>
+}</style><style>@layer legacy {
 #stockOptions{margin:14px 0;padding:12px 0;border-block:1px solid #34495a}
 .stockCatalog{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .stockCatalog a{border:1px solid #415669;border-radius:8px;padding:6px 9px;color:#bbddff;text-decoration:none;font-size:12px}
@@ -318,7 +318,7 @@ body.first{background:#0e1823;color:#eff6ff;--blue:#8cc7ff;--line:#2c4052}
 .stockRow button{padding:6px 9px;font-size:12px}
 .stockRow small{font-size:10px;letter-spacing:.4px;color:#9fb7c9}
 .stockRow.picked,.stockRow.picked button{background:#173637;color:#90f2d6;border-color:#81dabe}
-</style><nav><strong>Cutroom</strong><button id="videos" aria-haspopup="dialog">▤　Videos ▾</button><button id="projects" aria-haspopup="dialog">Select a video</button><button id="new">＋ New video</button><span class="push" id="status">Local workspace</span></nav>
+}</style><link rel="stylesheet" href="design.css"><nav><strong><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mark" x2="0" y2="1"><stop stop-color="#46b6ff"/><stop offset="1" stop-color="#005aea"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mark)"/><path d="M8 10h8m-8 6h5m-5 6h8" stroke="white" stroke-width="2.6" stroke-linecap="round"/><path d="M19 9.5 26 16l-7 6.5z" fill="white"/></svg>Cutroom</strong><button id="videos" aria-haspopup="dialog" aria-label="Video library">Videos</button><button id="projects" aria-haspopup="dialog">Select a video</button><span class="push" id="status">Local workspace</span><button id="theme" aria-label="Switch appearance"></button><button id="new">＋ New video</button></nav>
 <header id="steps"></header><main id="main"></main><div id="veil"><div><small>Working locally</small><h2 id="progress"></h2><progress></progress></div></div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),el=(tag,text,cls)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
@@ -329,7 +329,25 @@ const path=f=>p.id+'/'+f
 const words=(i,j)=>p.words.slice(i,j+1).filter(w=>!w.cut).map(w=>w.t).join(' ')
 const button=(name,id,cl='')=>'<button id="'+id+'" class="'+cl+'">'+name+'</button>'
 const on=(id,fn)=>$(id).onclick=fn
-const steps=['Edit script','Storyboard','Assets & music','Review']
+const steps=['Transcript','Scenes','Assets & music','Review']
+const glyphs={
+ Transcript:'M8 5h13M8 12h10M8 19h13M3 5h.1M3 12h.1M3 19h.1',
+ Scenes:'M3 5h18v14H3zM9 5v14M9 12h12',
+ 'Assets & music':'M9 18V6l11-3v12M9 18a3 2.5 0 1 1-6 0a3 2.5 0 1 1 6 0M20 15a3 2.5 0 1 1-6 0a3 2.5 0 1 1 6 0',
+ Review:'M4 10v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9M12 15V2m-5 5 5-5 5 5',
+ library:'M4 7h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2M6 3h12M10 11l5 3-5 3z',
+ moon:'M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z',
+ sun:'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5'
+}
+const glyph=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+glyphs[k]+'"/></svg>'
+function appearance(theme){
+ document.documentElement.dataset.theme=theme
+ $('theme').innerHTML=glyph(theme==='dark'?'sun':'moon')
+ $('theme').title=theme==='dark'?'Use light appearance':'Use dark appearance'
+}
+appearance(localStorage.getItem('cutroomTheme')||'light')
+on('theme',()=>{let next=document.documentElement.dataset.theme==='dark'?'light':'dark';appearance(next);localStorage.setItem('cutroomTheme',next)})
+function videoCount(n){$('videos').innerHTML=glyph('library')+'Videos ('+n+')'}
 async function request(op,d,file){
  let r=await fetch(op,file?{method:'POST',body:file,headers:{'X-Title':encodeURIComponent(file.name.replace(/\.[^.]+$/,''))}}:d?{method:'POST',body:JSON.stringify({id:p?.id,version:p?.version,...d}),headers:{'Content-Type':'application/json'}}:{})
  let x=await r.json();if(!r.ok)throw Error(x.error||'Please retry.');return x
@@ -354,8 +372,8 @@ on('new',newVideo)
 $('new').title='Shorten pauses, remove detected fillers and repeats, then transcribe the cleaned video'
 async function init(id,next=1){
  let items=await request('projects')
- $('videos').textContent='▤　Videos ('+items.length+') ▾'
- if(!items.length){p=null;seq++;page=1;undo=[];sel=null;document.body.classList.remove('first');$('steps').replaceChildren();$('main').className='';$('projects').textContent='Select a video';$('main').innerHTML='<section class="welcome"><small>01 / 04</small><h1>Start with a video</h1><p>Import a video. Cutroom detects the spoken language, shortens pauses over 0.6 seconds, removes detected fillers and immediate repeats, then transcribes the clean cut. Your original is kept locally. MP4 with H.264 and AAC works best.</p>'+button('Choose video','choose','primary')+'</section>';on('choose',newVideo);return}
+ videoCount(items.length)
+ if(!items.length){p=null;seq++;page=1;undo=[];sel=null;document.body.classList.remove('first');$('steps').replaceChildren();$('main').className='';$('projects').textContent='Select a video';$('main').innerHTML='<section class="welcome">'+glyph('Review')+'<small>01 / 04</small><h1>Start with a video</h1><p>Import a video. Cutroom detects the spoken language, shortens pauses over 0.6 seconds, removes detected fillers and immediate repeats, then transcribes the clean cut. Your original is kept locally. MP4 with H.264 and AAC works best.</p>'+button('Choose video','choose','primary')+'</section>';on('choose',newVideo);return}
  p=await request('state/'+(id||items[0].id));$('projects').textContent=p.title;undo=[];go(next)
 }
 let menuRun=0
@@ -379,7 +397,7 @@ async function videoMenu(trash=false){
  on('addVideo',()=>{dismissVideos();newVideo()})
  try{
  let list=await request(trash?'trash':'projects')
- if(!trash)$('videos').textContent='▤　Videos ('+list.length+') ▾'
+ if(!trash)videoCount(list.length)
  if(run!==menuRun)return
  function draw(){
  let q=$('filterVideo').value.trim().toLowerCase()
@@ -447,12 +465,15 @@ function go(n){
  document.body.classList.toggle('first',n===1)
  $('steps').innerHTML=steps.map((x,i)=>button('0'+(i+1)+'　'+x,'step'+i,n===i+1?'on':'')).join('')
  steps.forEach((_,i)=>on('step'+i,()=>{if(!busy)go(i+1)}))
- if(n===1){
- let details=[p.scenes.length+' highlights',manualHighlights().length+' manual highlights',p.scenes.filter(x=>!x.file&&x.kind!=='Highlight').length+' pending',p.output||'After generation']
- ;['Highlight words','Scenes on the words','Assets & music','Review + Resolve XML'].forEach((name,i)=>$('step'+i).innerHTML=(i+1)+'. '+name+'<label>'+details[i]+'</label>')
- }
+ const counts=[p.scenes.length,manualHighlights().length,p.scenes.filter(x=>!x.file&&x.kind!=='Highlight').length,p.output]
+ steps.forEach((name,i)=>{
+ const tab=$('step'+i)
+ tab.innerHTML=glyph(name)+name
+ if(counts[i])tab.append(el('span',String(counts[i]),'stepCount'))
+ if(n===i+1)tab.setAttribute('aria-current','step')
+ })
  $('main').className=['','','duo','duo','review'][n]
- msg(p.output?p.output+' ready':p.done?'Script edits done':'Needs script edits')
+ msg(p.output?p.output+' ready':p.done?'Script edits done':'Editing transcript')
  ;[null,edit,board,assets,review][n]();fit()
 }
 async function save(op,d,refresh=true){
@@ -887,7 +908,7 @@ function manualHighlights(){
 }
 function board(){
  const queue=manualHighlights()
- $('main').innerHTML='<section><small>Edited preview</small>'+player()+'<div class="row"><h2>Manual highlights</h2><small class="push">'+queue.length+' selected</small></div><div id="list"></div></section><section><div class="row"><h2>Scene details</h2>'+button('Go to assets →','next','primary push')+'</div><div id="details"><small id="manualSource"></small><h3 id="quote"></h3><div id="manualPreview"></div><div id="stockOptions" hidden></div><div class="row">'+button('Upload file','manualUpload')+button('Edit layers','editManual')+'</div><label>Scene direction<textarea id="note" placeholder="Optional scene direction"></textarea></label>'+button('Save note','manualNote')+'<div id="web"><hr><div class="tabs">'+button('Images','image',mode==='image'?'on':'')+button('Footage','video',mode==='video'?'on':'')+button('↻ Keywords','again')+'</div><form id="search" class="row"><input id="q" placeholder="Keywords or public HTTPS page" required>'+button('Search','find','primary')+'</form><p id="info"></p><div class="grid" id="results"></div></div></div></section>'
+ $('main').innerHTML='<section><small>Edited preview</small>'+player()+'<div class="row"><h2>Manual highlights</h2><small class="push">'+queue.length+' selected</small></div><div id="list"></div></section><section><div class="row"><h2>Scene details</h2>'+button('Assets & music →','next','primary push')+'</div><div id="details"><small id="manualSource"></small><h3 id="quote"></h3><div id="manualPreview"></div><div id="stockOptions" hidden></div><div class="row">'+button('Upload file','manualUpload')+button('Edit layers','editManual')+'</div><label>Scene direction<textarea id="note" placeholder="Optional scene direction"></textarea></label>'+button('Save note','manualNote')+'<div id="web"><hr><div class="tabs">'+button('Images','image',mode==='image'?'on':'')+button('Footage','video',mode==='video'?'on':'')+button('↻ Keywords','again')+'</div><form id="search" class="row"><input id="q" placeholder="Keywords or public HTTPS page" required>'+button('Search','find','primary')+'</form><p id="info"></p><div class="grid" id="results"></div></div></div></section>'
  playback();on('next',()=>go(3))
  if(!queue.length){
  $('list').innerHTML='<p>No manual highlights yet. Choose Midjourney still, AI video, Internet scraper, or Storyblocks on Page 1.</p>'+button('Back to highlights','backToWords')
@@ -992,7 +1013,7 @@ async function search(){
 }
 function assets(){
  let active=p.scenes.filter(s=>s.kind!=='Highlight'&&words(s.i,s.j)),manual=active.filter(s=>types.slice(1,3).includes(s.kind)||[types[0],types[3]].includes(s.kind)&&!s.file),missing=active.filter(s=>!s.file).length
- $('main').innerHTML='<section><small>Manual assets</small><h1>'+missing+' pending · '+active.length+' scenes</h1><p>Upload missing visuals here or return to Page 2 to finish a search.</p><div id="queue"></div></section><section><small>Soundtrack</small><h2>Music for this cut</h2><p>Use these five suggested search terms in your Artlist browser. Download a licensed song and upload it here. Music is optional.</p><div id="moods" class="row"></div><p><a target="_blank" rel="noreferrer" href="https://artlist.io/royalty-free-music">Browse Artlist ↗</a></p><div id="audio"></div><label>Music level <output id="vol">'+p.volume+'</output>%</label><br><input type="range" min="0" max="100" value="'+p.volume+'" id="level"><div class="row">'+button('Upload song','song')+button('Save level','mix')+(p.music?button('Remove','mute'):'')+'</div><hr><small>Render</small><p>Full-frame overlays · 30 fps · '+p.w+' × '+p.h+'<br>Scene notes travel with the project. Apply custom motion and typography in Resolve.</p>'+button('Ready to generate →','generate','primary')+'</section>'
+ $('main').innerHTML='<section><small>Manual assets</small><h1>'+missing+' pending · '+active.length+' scenes</h1><progress id="assetMeter" aria-label="Scenes ready" value="'+(active.length-missing)+'" max="'+Math.max(1,active.length)+'"></progress><p>Upload missing visuals here or return to Page 2 to finish a search.</p><div id="queue"></div></section><section><small>Soundtrack</small><h2>Music for this cut</h2><p>Choose a mood to search Artlist, or upload a licensed track. Music is optional.</p><div id="moods" class="row"></div><p><a target="_blank" rel="noreferrer" href="https://artlist.io/royalty-free-music">Browse Artlist ↗</a></p><div id="audio"></div><label>Music level <output id="vol">'+p.volume+'</output>%</label><br><input type="range" min="0" max="100" value="'+p.volume+'" id="level"><div class="row">'+button('Upload song','song')+button('Save level','mix')+(p.music?button('Remove','mute'):'')+'</div><hr><small>Render</small><p>30 fps · '+p.w+' × '+p.h+'<br>Scene notes travel with the project. Includes Final Cut Pro 7 XML for Resolve.</p>'+button('Generate video & XML','generate','primary')+'</section>'
  if(!manual.length)$('queue').innerHTML='<article>No manual uploads needed. You can generate a cut with or without music.</article>'
  for(let s of manual){
  let box=el('article');box.innerHTML='<small>#'+numberOf(s)+' · '+esc(sceneTitle(s))+'</small><details><summary>Full script</summary><div class="context">'+esc(words(0,s.i-1))+' <mark>'+esc(words(s.i,s.j))+'</mark> '+esc(words(s.j+1,p.words.length-1))+'</div></details><h3>'+esc(words(s.i,s.j))+'</h3>'+media(s.file)+'<textarea placeholder="Notes for the editor">'+esc(s.note)+'</textarea>'
@@ -1012,7 +1033,7 @@ function assets(){
  task(async()=>{wait('Starting render');if(p.music&&+$('level').value!==p.volume)await music(p.music,p.track);await request('generate',{});await watch(4)})})
 }
 function review(){
- if(!p.output){$('main').innerHTML='<section class="welcome"><small>04 / Review</small><h1>No current render</h1><p>Generate the latest cut from Assets & music to review it here. Older renders remain in the project folder.</p>'+button('Go to assets','back','primary')+'</section>';on('back',()=>go(3));return}
+ if(!p.output){$('main').innerHTML='<section class="welcome">'+glyph('Review')+'<small>04 / Review</small><h1>Ready for review?</h1><p>Generate the latest cut from Assets & music to review it here. Older renders remain in the project folder.</p>'+button('Go to assets','back','primary')+'</section>';on('back',()=>go(3));return}
  $('main').innerHTML='<section><small>'+p.output+' · Review</small><h2>'+esc(p.title)+'</h2>'+player(true)+'<hr><div class="row">'+['mp4','xml','zip'].map((ext,i)=>'<a class="btn '+(i?'':'primary')+'" download href="'+path(p.output+'.'+ext)+'">'+['Download video','Final Cut Pro 7 XML','Source assets ZIP'][i]+' ↓</a>').join('')+'</div><p>Extract the ZIP before importing its XML. Relink media if you move the folder. Review notes save separately.</p>'+button('Export feedback','feedback')+'</section><section id="notes"></section>'
  playback(true);notes(true);on('feedback',()=>{let a=el('a');a.href=URL.createObjectURL(new Blob([p.review.map(x=>time(x.at)+'  '+x.text).join('\n')],{type:'text/plain'}));a.download=p.output+'-feedback.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)})
 }
@@ -2149,8 +2170,8 @@ function cleanupSummary(){
  return '<details class="cleanup"><summary>Cleaned on import · '+c.gaps+' pauses shortened · '+c.fillers+' fillers cut · '+(c.repeats||0)+(c.repeats===1?' repeat cut · ':' repeats cut · ')+((c.frames-p.frames)/30).toFixed(1)+'s removed</summary><p>Import cuts are in the clean video. Open an uncut copy to recover the original footage. The transcript may include additional reversible cuts.</p><div class="row">'+[[c.original,'Original video'],[p.source,'Clean video'],['transcript.txt','Clean transcript']].map(([file,title])=>'<a class="btn" download href="'+path(file)+'">'+title+' ↓</a>').join('')+'<button id="uncut">Open uncut copy</button></div></details>'
 }
 function firstPage(){
- $('main').innerHTML=`<section id="workspace"><h1>Which words need something on screen?</h1>
- ${cleanupSummary()}<p>Click a word or drag across a phrase. Choose a style on the right or drag it onto the words.</p>
+ $('main').innerHTML=`<section id="workspace"><h1>Transcript</h1>
+ ${cleanupSummary()}<p>Select words to edit the cut or add a scene.</p>
  ${player()}
  <div class="toolbar"><button id="cut" class="bad">× Cut</button><button id="keep" class="good">✓ Keep</button><button id="nextFlag">Review yellow</button><button id="remaining" aria-haspopup="dialog">Remaining yellow ▾</button><button id="spell">Spelling</button><button id="undo">Undo</button><button id="reset">${p.cleanup?'Restore edits':'Restore all'}</button><button id="done" class="primary push">Scenes →</button></div>
  <dialog id="yellowDialog" aria-labelledby="yellowHeading">
@@ -2174,7 +2195,7 @@ function firstPage(){
  <dialog id="refDialog"><h2>Add a style reference</h2><p>The uploaded image will appear as a still when assigned.</p><div class="row"><select id="category">${categories.slice(1).map(c=>'<option>'+c+'</option>').join('')}</select><button id="chooseRef" class="primary">Choose image</button><button id="closeRef">Cancel</button></div></dialog></section>`
  paint();playback();notes(false);setupShelf();trackHighlights()
 }
-function fit(){if(page===1)document.body.style.setProperty('--top',$('main').offsetTop+'px')}
+function fit(){document.body.style.setProperty('--top',$('main').offsetTop+'px')}
 window.addEventListener('resize',fit)
 
 task(async()=>{let j=await request('status');if(j.busy)await watch(1);else await init()})
