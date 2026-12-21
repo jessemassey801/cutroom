@@ -17,3 +17,7 @@ Project files, local edits, exports, model weights and credentials stay outside 
 ## Cutroom 2.0.0
 
 Use the moon or sun button to change appearance. The editor remembers the choice in the current browser origin. The updated interface uses system fonts and leaves rendered typography presets unchanged. Keep design.css beside Studio.py when moving the editor. Existing Cutroom projects can be opened by setting CUT_HOME to their Projects directory. Edit a project in only one version at a time.
+
+## Cutroom 2.1.0 · Graphite
+
+The editor opens in dark mode with graphite panels, ivory controls and champagne highlights. The sun and moon button switches appearances. Video artwork and exported colors are unchanged.

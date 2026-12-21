@@ -1,12 +1,12 @@
 /* Cutroom 2 · app surfaces, controls and accessibility */
-:root{color-scheme:light;--bg:#f3f4f6;--surface:#fff;--glass:#ffffffed;--ink:#1d1d20;--sub:#686970;--edge:#00000015;--fill:#f1f1f4;--hover:#e5e6eb;--blue:#006bd9;--action:#0071e3;--tint:#e5f1ff;--green:#087643;--red:#bd3134;--warn:#835100;--shadow:0 1px 3px #00000009,0 5px 18px #00000003;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
-:root[data-theme=dark]{color-scheme:dark;--bg:#111113;--surface:#1d1d20;--glass:#1d1d20f5;--ink:#f5f5f7;--sub:#acacb3;--edge:#ffffff1b;--fill:#2c2c30;--hover:#39393f;--blue:#69afff;--action:#086dd7;--tint:#173656;--red:#ff8881;--green:#5add93;--warn:#ffce65;--shadow:0 1px 4px #0003}
+:root{color-scheme:light;--bg:#f3f4f6;--surface:#fff;--glass:#ffffffed;--ink:#1d1d20;--sub:#686970;--edge:#00000015;--fill:#f1f1f4;--hover:#e5e6eb;--accent:#006bd9;--action:#0071e3;--tint:#e5f1ff;--green:#087643;--red:#bd3134;--warn:#835100;--shadow:0 1px 3px #00000009,0 5px 18px #00000003;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111113;--surface:#1d1d20;--glass:#1d1d20f5;--ink:#f5f5f7;--sub:#acacb3;--edge:#ffffff1b;--fill:#2c2c30;--hover:#39393f;--accent:#69afff;--action:#086dd7;--tint:#173656;--red:#ff8881;--green:#5add93;--warn:#ffce65;--shadow:0 1px 4px #0003}
 body{background:var(--bg);color:var(--ink);font:14px/1.48 var(--font);letter-spacing:-.012em;-webkit-font-smoothing:antialiased;accent-color:var(--action);--line:var(--edge)}
 *{scrollbar-color:var(--edge) transparent;scrollbar-width:thin}
 h1,h2,h3{color:var(--ink);font-family:var(--font);letter-spacing:-.035em;line-height:1.25;margin:0 0 10px;font-weight:650}
 h1{font-size:25px}h2{font-size:20px}h3{font-size:16px}
 p,small,summary,section>label,details,#status,#timer,.pickOpen label,#autoReview .autoField small,#manualSource,.stockRow small,#rangeTime,#autoModeText,#pairInfo{color:var(--sub);font-family:var(--font)}
-p{font-size:13px;margin:6px 0 14px}small{font-size:12px;letter-spacing:0}a{color:var(--blue)}hr{border:0;border-top:1px solid var(--edge);margin:18px 0}
+p{font-size:13px;margin:6px 0 14px}small{font-size:12px;letter-spacing:0}a{color:var(--accent)}hr{border:0;border-top:1px solid var(--edge);margin:18px 0}
 button,.btn,input,textarea,select{font:500 13px/1.35 var(--font);letter-spacing:-.01em;color:var(--ink);background:var(--fill);border:1px solid transparent;border-radius:10px;padding:8px 12px;transition:background .16s,color .16s,box-shadow .16s,transform .15s}
 button,.btn{cursor:pointer;text-decoration:none}
 button:hover,.btn:hover{background:var(--hover);color:var(--ink)}
@@ -14,10 +14,10 @@ button:active{transform:scale(.975)}
 button:disabled{opacity:.45;cursor:default}
 input,textarea,select{border-color:var(--edge);font-weight:400}input::placeholder,textarea::placeholder{color:var(--sub)}
 textarea{resize:vertical;line-height:1.5}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 48%,transparent);outline-offset:2px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 48%,transparent);outline-offset:2px}
 .primary,#autoMark,#new{background:var(--action);color:white;border-color:transparent;font-weight:600}
-.primary:hover,#autoMark:hover,#new:hover{background:#0063cb;color:white}
-button.on,.chosen,button[aria-pressed=true],#autoReview .watchPair[aria-pressed=true]{background:var(--tint);color:var(--blue);border-color:transparent}
+.primary:hover,#autoMark:hover,#new:hover{background:var(--action);color:white}
+button.on,.chosen,button[aria-pressed=true],#autoReview .watchPair[aria-pressed=true]{background:var(--tint);color:var(--accent);border-color:transparent}
 button.bad,#wordCut,.erase,#menuError,#status.err,#unlink{color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--surface))}
 button.good,#wordKeep{color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--surface))}
 #nextFlag:not(:disabled),#remaining{color:var(--warn);background:color-mix(in srgb,#ffbe00 17%,var(--surface))}
@@ -26,7 +26,7 @@ nav strong{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:66
 nav strong svg{width:30px;height:30px}
 nav button{white-space:nowrap;border-radius:18px;padding:7px 13px}
 #projects{overflow:hidden;text-overflow:ellipsis;min-width:0;background:transparent;color:var(--ink);font-size:14px;font-weight:600;padding-inline:3px;text-align:left;max-width:47vw}
-#projects:hover{color:var(--blue)}
+#projects:hover{color:var(--accent)}
 #videos{display:flex;align-items:center;gap:6px}
 #status{margin-left:auto;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #theme{width:33px;height:33px;flex:none;display:grid;place-items:center;padding:0}
@@ -36,9 +36,9 @@ header{display:flex;justify-content:center;background:transparent;gap:4px;paddin
 header:empty{display:none}
 header button{display:flex;align-items:center;gap:7px;justify-content:center;padding:8px 19px;border-radius:30px;font-weight:550;background:transparent;color:var(--sub);font-size:13px}
 header button.on{color:var(--ink);background:var(--surface);box-shadow:0 1px 4px #0001;border:1px solid var(--edge)}
-header button.on svg{color:var(--blue)}
+header button.on svg{color:var(--accent)}
 header .stepCount{font-size:11px;font-weight:650;background:var(--fill);border-radius:14px;padding:1px 6px;color:var(--sub)}
-header button.on .stepCount{color:var(--blue);background:var(--tint)}
+header button.on .stepCount{color:var(--accent);background:var(--tint)}
 main,main.duo,main.review{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);padding:0 2.3vw 18px;height:calc(100dvh - var(--top,126px));gap:16px;max-width:1920px;margin:auto}
 section,article,#shelf,#workspace{background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:20px;padding:clamp(14px,1.5vw,26px);box-shadow:var(--shadow);min-width:0}
 section,#workspace,#shelf{overflow:auto;scrollbar-color:var(--edge) transparent;max-height:none;overscroll-behavior:contain}
@@ -54,8 +54,8 @@ main.review #player{max-height:49vh}
 .tabs{gap:3px;margin:6px 0}
 .tabs button,.toolbar button,.autoBar button,#highlightNav button,#selection button,#ref{padding:6px 10px;font-size:12px;border-radius:9px}
 .tabs button:not(.on),#ref{background:transparent;color:var(--sub)}
-.tabs button:hover,#ref:hover{background:var(--fill);color:var(--blue)}
-#ref{color:var(--blue);font-size:13px}
+.tabs button:hover,#ref:hover{background:var(--fill);color:var(--accent)}
+#ref{color:var(--accent);font-size:13px}
 .toolbar,#highlightDock,#highlightDock #highlightNav{background:var(--glass);backdrop-filter:blur(22px);top:0}
 .toolbar{gap:5px;padding:9px 0;border-top:1px solid var(--edge)}
 .autoBar{margin:3px 0 6px;gap:6px}
@@ -63,20 +63,20 @@ main.review #player{max-height:49vh}
 #highlightNav{padding:9px 1px;gap:6px}
 #highlightNav:before{color:var(--sub);font:600 10px var(--font);letter-spacing:.05em}
 #highlightNav button{border-radius:50%;padding:0;min-width:28px;height:28px;background:var(--fill);color:var(--ink);font-weight:550}
-#highlightNav button:hover{background:var(--tint);color:var(--blue)}
+#highlightNav button:hover{background:var(--tint);color:var(--accent)}
 #highlightNav button.on{background:var(--action);color:white;box-shadow:none}
 #selection,#wordMenu,#stockOptions details,#pairPane{background:var(--surface);border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:14px}
 #selection{background:var(--fill);padding:12px;margin:4px 0 9px}
 #selection #rangeLabel,#sceneSuggestion,#rangeLabel,#autoReview label,#selection #quote,#quote{color:var(--ink)}
-#selection input,#selection button,.layerGroup,#layers button,#sceneSuggestion button{background:var(--surface);border-color:var(--edge);color:var(--blue)}
+#selection input,#selection button,.layerGroup,#layers button,#sceneSuggestion button{background:var(--surface);border-color:var(--edge);color:var(--accent)}
 #selection input,#layers strong,#selection #note{color:var(--ink)}
 #layers span{color:var(--sub)}
 #script,.context{background:var(--surface);color:var(--ink);border:0;border-top:1px solid var(--edge);border-radius:0;padding:13px 2px;line-height:2;font:16px/2 var(--font);letter-spacing:-.01em}
-#script .assigned{background:var(--tint);color:var(--blue);box-shadow:none;border-radius:4px}
-#script .sel,#script ::selection,mark{background:#acd5ff;color:#002d63}
+#script .assigned{background:var(--tint);color:var(--accent);box-shadow:none;border-radius:4px}
+#script .sel,#script ::selection,mark{background:var(--tint);color:var(--ink)}
 #script .cut,#script .cut.auto{color:var(--sub);text-decoration-color:var(--red)}
 #script .flag,#script .sel.flag{background:#ffe28c;color:#392800}
-#script .current{box-shadow:0 2px var(--blue)}
+#script .current{box-shadow:0 2px var(--accent)}
 #script span[data-mark]::before{background:var(--action);color:white;border:0;box-shadow:none}
 #wordMenu{box-shadow:0 8px 32px #0002;background:var(--surface)}
 #wordMenu:after{background:var(--surface);border-color:var(--edge)}
@@ -92,7 +92,7 @@ main.review #player{max-height:49vh}
 #cards button[data-name]{background:transparent;color:var(--ink);font:550 13px/1.3 var(--font);border-radius:13px}
 #cards .pic{border-radius:13px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--edge)}
 #cards .pic em{display:none}
-#cards button[data-name]:hover .pic{outline:2px solid var(--blue);outline-offset:2px}
+#cards button[data-name]:hover .pic{outline:2px solid var(--accent);outline-offset:2px}
 #cards .pinButton{border:1px solid #ffffff40;background:#19191bcc;color:#fff;backdrop-filter:blur(10px)}
 #cards .pinned .pinButton{background:#ffda71;color:#382500}
 #cards .noPins{background:var(--fill);color:var(--sub);border-color:var(--edge)}
@@ -101,14 +101,14 @@ dialog::backdrop,.typeDialog::backdrop,#picker::backdrop,#autoReview::backdrop,#
 #veil>div{background:var(--surface);color:var(--ink);padding:26px;border-radius:20px}
 #picker .pickRow,#picker .pickOpen,.manualCard,.stockRow,#autoReview .autoModes label,.autoItem,#stockOptions,.stockCatalog a,#pairPane,#details,#details #web,#web,#queue article,#results article{border-color:var(--edge);background:var(--surface);color:var(--ink)}
 #picker .pickOpen:hover,.manualCard:hover,.stockRow:hover,#autoReview .autoItem:hover{background:var(--fill)}
-#picker .pickRow.current,.pickRow.current .pickOpen,.manualCard[aria-pressed=true],#autoReview .autoModes label:has(:checked),#autoReview .autoItem:has(.watchPair[aria-pressed=true]),.stockRow.picked,.stockRow.picked button{background:var(--tint);border-color:var(--blue);color:var(--ink);box-shadow:none}
-#autoReview .watchPair,.stockRow a,.stockCatalog a,.stockCatalog a.push,#picker .chosen,.manualCard strong,.manualCard small,#picker #activeList.chosen,#picker #trashList.chosen{color:var(--blue);background:transparent;font-family:var(--font)}
+#picker .pickRow.current,.pickRow.current .pickOpen,.manualCard[aria-pressed=true],#autoReview .autoModes label:has(:checked),#autoReview .autoItem:has(.watchPair[aria-pressed=true]),.stockRow.picked,.stockRow.picked button{background:var(--tint);border-color:var(--accent);color:var(--ink);box-shadow:none}
+#autoReview .watchPair,.stockRow a,.stockCatalog a,.stockCatalog a.push,#picker .chosen,.manualCard strong,.manualCard small,#picker #activeList.chosen,#picker #trashList.chosen{color:var(--accent);background:transparent;font-family:var(--font)}
 #autoReview .watchPair{background:var(--fill)}
 #autoReview .watchPair[aria-pressed=true],.stockCatalog a.push{background:var(--action);color:white}
 #picker .pickOpen label,.manualCard div,.manualCard span,#details h3,.typeDialog label,#topicChoices label,#topicChoices strong,#topicChoices button,#picker .pickOpen b{color:var(--ink)}
 #picker .pickOpen label{color:var(--sub)}
 #topicChoices button{background:var(--fill);border-color:var(--edge)}
-#topicChoices button[aria-pressed=true]{background:var(--tint);color:var(--blue)}
+#topicChoices button[aria-pressed=true]{background:var(--tint);color:var(--accent)}
 #pairPane{background:var(--fill)}
 #autoReview .autoModes label,#autoReview .autoField small{font-weight:550}
 #autoReview select{background:var(--fill);padding:8px}
@@ -120,7 +120,7 @@ dialog::backdrop,.typeDialog::backdrop,#picker::backdrop,#autoReview::backdrop,#
 #queue h3,.stockRow a,#queue article small{font-family:var(--font)}
 #queue article{background:var(--fill);box-shadow:none}
 #queue article input,#queue article button,#queue article textarea{background:var(--surface)}
-#queue article button{color:var(--blue)}
+#queue article button{color:var(--accent)}
 #queue article button:hover{background:var(--tint)}
 .welcome,section.welcome{grid-column:1/-1;place-self:center;width:min(510px,94%);padding:48px 36px;text-align:center}
 .welcome h1{font-size:30px}.welcome p{font-size:15px;margin:12px 0 24px}
@@ -131,7 +131,7 @@ dialog::backdrop,.typeDialog::backdrop,#picker::backdrop,#autoReview::backdrop,#
 @media(max-width:570px){header button{flex-direction:column;gap:4px;font-size:11px}#videos{font-size:0;gap:0}#projects{max-width:none;flex:1}#cards button[data-name]{font-size:11px}#autoReview{padding:12px}.toolbar button,.autoBar button{padding:6px 8px}#timer{font-size:11px}#sourceBar button{font-size:11px}#filters button{padding:5px 3px}#script{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-body.first{--blue:inherit}
+body.first{--accent:inherit}
 nav strong:before,.welcome:before{content:none}
 nav strong{margin:0}
 nav #projects{order:0;width:auto;flex:0 1 auto;max-width:50vw}
@@ -141,14 +141,14 @@ nav #videos,nav #new{flex-shrink:0}
 header{border:0}
 body:not(.first) main section h2{margin:6px 0 10px}
 label,.pinOriginal,#cards .pinOriginal{color:var(--sub);font-family:var(--font)}
-.pinOriginal:hover,#cards .pinOriginal:hover,a:hover{color:var(--blue)}
+.pinOriginal:hover,#cards .pinOriginal:hover,a:hover{color:var(--accent)}
 #cards button[data-name]{padding:0;border:0;display:block;text-align:left;width:100%}
 #cards .pinButton{padding:0;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;top:6px;right:6px}
 #cards .pinButton svg{width:12px;height:12px}
 #filters button{font-family:var(--font)}
 #sourceBar svg{filter:saturate(1.6) brightness(.66)}
 [data-theme=dark] #sourceBar svg{filter:none}
-#script .assigned:not(.current){color:color-mix(in srgb,var(--blue) 74%,var(--ink));background:var(--tint)}
+#script .assigned:not(.current){color:color-mix(in srgb,var(--accent) 74%,var(--ink));background:var(--tint)}
 #script .flag.underReview{outline-color:var(--warn)}
 #wordMenu{padding:6px}
 #wordMenu button{width:min(116px,43vw);min-height:48px;font-size:16px;border-radius:10px}
@@ -158,21 +158,21 @@ label,.pinOriginal,#cards .pinOriginal{color:var(--sub);font-family:var(--font)}
 #autoReview input{accent-color:var(--action)}
 #autoReview .autoModes label{border-color:var(--edge)}
 #selection #unlink{color:var(--red)}
-.welcome svg{display:block;width:58px;height:58px;padding:14px;background:var(--tint);color:var(--blue);border-radius:17px;margin:0 auto 20px}
+.welcome svg{display:block;width:58px;height:58px;padding:14px;background:var(--tint);color:var(--accent);border-radius:17px;margin:0 auto 20px}
 #level{width:100%;padding:0;margin:12px 0 18px}
 #vol{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
-#moods button{border-radius:18px;color:var(--blue);background:var(--tint)}
+#moods button{border-radius:18px;color:var(--accent);background:var(--tint)}
 #generate{width:100%;padding:12px;font-size:14px}
 #assetMeter{height:6px;width:100%;border:0;border-radius:20px;overflow:hidden;background:var(--fill)}
 #assetMeter::-webkit-progress-bar{background:var(--fill)}
 #assetMeter::-webkit-progress-value{background:var(--action);border-radius:12px}
 #queue article{border-radius:16px;background:var(--surface);padding:18px}
-#queue article>small{font-size:12px;color:var(--blue);font-weight:600}
+#queue article>small{font-size:12px;color:var(--accent);font-weight:600}
 #queue article h3{font-size:17px;line-height:1.35}
 #queue article textarea,#queue article button{background:var(--fill)}
-#queue article button:hover{color:var(--blue);background:var(--tint)}
+#queue article button:hover{color:var(--accent);background:var(--tint)}
 #list .manualCard[aria-pressed=true]{background:var(--tint)}
-#list .manualCard:hover{border-color:var(--blue)}
+#list .manualCard:hover{border-color:var(--accent)}
 #details #quote{font-weight:600;letter-spacing:-.022em}
 #details>label{color:var(--sub)}
 #styleLabel{margin-top:16px}
@@ -186,7 +186,7 @@ label,.pinOriginal,#cards .pinOriginal{color:var(--sub);font-family:var(--font)}
 #veil{z-index:200}
 #timer,#rangeTime{font:500 12px var(--font);font-variant-numeric:tabular-nums}
 #highlightDock{overscroll-behavior:auto}
-#details .stockRow .push{color:var(--blue)}
+#details .stockRow .push{color:var(--accent)}
 #yellowDialog p,#refDialog p,.typeDialog p{color:var(--sub)}
 #picker input,#picker select,#autoReview input,#autoReview select{font-family:var(--font)}
 @media(max-width:1100px){nav #status{display:none}nav #theme{margin-left:auto}#filters button{font-size:11px}}
@@ -196,6 +196,64 @@ nav #status{flex:0 1 auto;min-width:0;max-width:24vw}
 nav #new{margin-left:0}
 nav #theme,nav strong{flex-shrink:0}
 nav #projects{flex:0 1 auto;min-width:0}
-#moods a.btn{color:var(--blue);background:var(--tint);border-radius:16px}
-#moods a.btn:hover{background:var(--blue);color:var(--surface)}
+#moods a.btn{color:var(--accent);background:var(--tint);border-radius:16px}
+#moods a.btn:hover{background:var(--accent);color:var(--surface)}
 @media(max-width:570px){nav #projects{flex:1}nav #status{display:none}}
+
+/* 2.1 · Graphite */
+:root{--ink:#20201f;--sub:#68665f;--accent:#73551f;--action:#262521;--on-action:white;--tint:#f2ebdd;--soft:#ffffffbf;--surface:#fff;--edge:#20190818;--bg:#f0efec;--fill:#f3f2ef;--hover:#e9e7e2}
+:root[data-theme=dark]{--bg:#090909;--surface:#191919;--soft:#ffffff09;--ink:#f5f4f1;--sub:#aeaca7;--accent:#e8ce9e;--action:#f4f2ed;--on-action:#181816;--tint:#393328;--edge:#ffffff17;--glass:#191919ed;--fill:#262625;--hover:#343432;--shadow:inset 0 1px 0 #ffffff06,0 8px 28px #0002}
+body{background:radial-gradient(ellipse at 50% -30%,#b29b6d12,transparent 55%),var(--bg);accent-color:var(--accent)}
+nav{background:transparent;border:0;height:62px}
+nav strong{font-size:20px}
+nav #theme,nav #videos{background:var(--soft);border:1px solid var(--edge)}
+nav #videos:hover,nav #theme:hover{background:var(--hover)}
+nav #new{padding:8px 16px}
+header:not(:empty){margin:2px auto 18px;padding:4px;width:fit-content;max-width:96%;border-radius:40px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--edge),0 5px 18px #0001;gap:2px}
+header button{padding:9px 18px}
+header button.on,#filters button.on{background:linear-gradient(175deg,var(--hover),var(--fill));border:1px solid var(--edge);box-shadow:0 2px 5px #0002,inset 0 1px 0 #ffffff0e;color:var(--ink)}
+header button.on .stepCount{background:var(--accent);color:var(--on-action)}
+header button .stepCount{background:transparent;padding-inline:4px}
+section,#shelf,#workspace,article,dialog,#picker,#autoReview,.typeDialog,#yellowDialog{border-radius:24px}
+[data-theme=dark] :is(dialog,#picker,#autoReview,.typeDialog,#yellowDialog,#refDialog,#wordMenu){background:linear-gradient(145deg,#292927f5,#171717f7);backdrop-filter:blur(35px) saturate(120%);box-shadow:inset 0 1px 0 #ffffff0c,0 22px 70px #0007}
+[data-theme=dark] :is(#shelf,#workspace,main>section){background:linear-gradient(165deg,#1e1e1d 0%,#181818 43%,#161616)}
+#workspace h1,#shelf h2{font-size:23px;font-weight:620;letter-spacing:-.04em}
+#player{background:#030303;border-radius:18px;box-shadow:0 0 0 1px var(--edge)}
+button,.btn,.tabs button,.autoBar button,.toolbar button,#ref,#selection button,.stockCatalog a,#autoReview .watchPair{border-radius:40px}
+.primary,#new,#autoMark,#highlightNav button.on,#script span[data-mark]::before,.stockCatalog a.push,#autoReview .watchPair[aria-pressed=true]{background:var(--action);color:var(--on-action);border-color:transparent}
+#autoMark{background:var(--accent);color:var(--on-action);padding:7px 14px}
+.primary:hover,#new:hover,#autoMark:hover,.btn.primary:hover{background:var(--accent);color:var(--on-action);box-shadow:0 0 0 3px var(--tint)}
+#highlightNav button.on,#script span[data-mark]::before{background:var(--accent);color:var(--on-action)}
+#script{background:transparent}
+#script .assigned:not(.current),#script .assigned{color:var(--accent);background:var(--tint)}
+#script .sel,#script ::selection,mark{color:var(--on-action);background:var(--action)}
+#script .uncertain{border-color:var(--accent)}
+#script .flag,#script .sel.flag{background:#ffdc69;color:#211c0a}
+#script .current{box-shadow:0 2px var(--accent)}
+#sourceBar{background:var(--soft);box-shadow:inset 0 0 0 1px var(--edge);border-radius:19px;padding:7px}
+#sourceBar button{border-radius:13px}
+#sourceBar svg,[data-theme=dark] #sourceBar svg{color:var(--ink)!important;filter:none;opacity:.88;width:24px;height:24px}
+#sourceBar button:hover svg{color:var(--accent)!important}
+#filters{border-radius:20px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--edge);padding:4px}
+#filters button{border-radius:20px}
+#filters button:not(.on):hover{background:var(--hover);color:var(--ink)}
+#cards .pic{border-radius:16px}
+#cards .pinned .pinButton{background:var(--accent);color:var(--on-action)}
+#cards .pinButton:hover{background:#111;color:#fff}
+#cards .pinOriginal:hover{color:var(--accent)}
+#assetMeter::-webkit-progress-value{background:var(--accent)}
+#queue article,#list .manualCard,.stockRow,#picker .pickRow,#selection,#pairPane{background:var(--soft);border-radius:17px}
+#selection{background:var(--fill)}
+#selection .layerGroup button{border-radius:10px}
+#list .manualCard[aria-pressed=true],#picker .pickRow.current,#autoReview .autoModes label:has(:checked),#autoReview .autoItem:has(.watchPair[aria-pressed=true]){background:var(--tint);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+#autoReview input{accent-color:var(--accent)}
+#autoReview .autoModes label{border-radius:22px}
+#autoReview .autoField select{border-radius:12px}
+#autoReview .autoItem{padding-inline:10px}
+#autoReview .autoItem:has(.watchPair[aria-pressed=true]){border-radius:14px}
+#wordMenu{border-radius:34px}
+#wordMenu button{border-radius:28px}
+#wordMenu:after{display:none}
+#moods a.btn:hover{background:var(--action);color:var(--on-action)}
+@media(max-width:760px){header:not(:empty){width:95%;border-radius:24px;margin:3px auto 12px}header button{padding:7px 5px;border-radius:20px}nav #new{padding:7px 10px}nav{height:55px}#filters{border-radius:16px}#shelf,#workspace,main section{border-radius:19px}#autoReview .autoItem{padding-inline:3px}}
+@media(max-width:570px){nav strong{font-size:0;gap:0}nav strong svg{width:28px;height:28px}nav #projects{flex:1;max-width:none}}
