@@ -266,3 +266,21 @@ button,.btn,.tabs button,.autoBar button,.toolbar button,#ref,#selection button,
 nav strong svg{width:34px;height:34px;flex:none}
 nav strong{font-size:20px;letter-spacing:-.045em;font-weight:650;gap:7px}
 @media(max-width:570px){nav strong{font-size:0;gap:0}nav strong svg{width:30px;height:30px}}
+
+#script{--mint:#007257}
+[data-theme=dark] #script{--mint:#80e4bf}
+#script span.current,#script span.current:hover{
+ border-radius:5px;box-shadow:0 2px 0 var(--mint),0 0 0 2px color-mix(in srgb,var(--mint) 12%,transparent);
+ box-decoration-break:clone;-webkit-box-decoration-break:clone
+}
+#script span.current:not(.flag):not(.sel):not(.cut){
+ color:var(--mint);background:color-mix(in srgb,var(--mint) 14%,var(--surface))
+}
+#script span.current:is(.flag,.sel){outline:1px solid var(--mint);outline-offset:1px}
+#transport{border-radius:50%;width:30px;height:30px;display:grid;place-items:center;padding:0;font-size:12px}
+#followWord{width:79px;font-weight:600}
+#followWord[aria-pressed=true]{color:#086448;background:#d6f5ea}
+[data-theme=dark] #followWord[aria-pressed=true]{background:#20362f;color:#96e7cb}
+#followWord[aria-pressed=false]{border-color:var(--edge)}
+#followWord[aria-pressed=true],[data-theme=dark] #followWord[aria-pressed=true]{background:#a8dcff;color:#102c42;border-color:#c4e7ff;font-weight:650}
+#followWord[aria-pressed=true]:hover{background:#c3e7ff}

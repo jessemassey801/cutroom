@@ -25,3 +25,9 @@ The editor opens in dark mode with graphite panels, ivory controls and champagne
 ## Cutroom 2.2.0 · Ember
 
 Red-orange accents on charcoal, with a new Cutroom C and play symbol. The same vector mark appears in the toolbar and the browser tab. Keep cutroom.svg alongside Studio.py.
+
+## Ember 2.3.0
+
+Page 1 follows the spoken word with a mint indicator. Scroll manually to stop tracking, then select Follow to resume. The active Following button is light blue.
+
+New imports check for repeated sentences and false starts. Existing transcripts can use Remove retakes when matches are available. Review struck-through lines before export and use Restore takes to keep earlier deliveries. The detector uses wording, punctuation and timing and can mistake deliberate repetition for a retake.
