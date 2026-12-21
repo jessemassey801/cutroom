@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+<defs>
+<linearGradient id="emberArc" x1="0" y1="0" x2=".6" y2="1">
+<stop stop-color="#ff8150"/><stop offset=".48" stop-color="#ff5025"/><stop offset="1" stop-color="#ff3415"/>
+</linearGradient>
+<clipPath id="splice"><path d="M37 0H64V64H0V0H32L19 32H24Z" clip-rule="evenodd"/></clipPath>
+</defs>
+<path fill="url(#emberArc)" clip-path="url(#splice)" d="M57.98076 17 A30 30 0 1 0 57.98076 47 L44.99038 39.5 A15 15 0 1 1 44.99038 24.5Z"/>
+<path fill="#ff552a" d="M28 25.3Q28 22.8 30.2 24.1L41.6 30.7Q43.8 32 41.6 33.3L30.2 39.9Q28 41.2 28 38.7Z"/>
+</svg>

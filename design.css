@@ -201,9 +201,9 @@ nav #projects{flex:0 1 auto;min-width:0}
 @media(max-width:570px){nav #projects{flex:1}nav #status{display:none}}
 
 /* 2.1 · Graphite */
-:root{--ink:#20201f;--sub:#68665f;--accent:#73551f;--action:#262521;--on-action:white;--tint:#f2ebdd;--soft:#ffffffbf;--surface:#fff;--edge:#20190818;--bg:#f0efec;--fill:#f3f2ef;--hover:#e9e7e2}
-:root[data-theme=dark]{--bg:#090909;--surface:#191919;--soft:#ffffff09;--ink:#f5f4f1;--sub:#aeaca7;--accent:#e8ce9e;--action:#f4f2ed;--on-action:#181816;--tint:#393328;--edge:#ffffff17;--glass:#191919ed;--fill:#262625;--hover:#343432;--shadow:inset 0 1px 0 #ffffff06,0 8px 28px #0002}
-body{background:radial-gradient(ellipse at 50% -30%,#b29b6d12,transparent 55%),var(--bg);accent-color:var(--accent)}
+:root{--ink:#202020;--sub:#686868;--accent:#af3014;--action:#c73514;--on-action:white;--tint:#ffece6;--soft:#ffffffbf;--surface:#fff;--edge:#00000018;--bg:#f0f0f0;--fill:#f3f3f3;--hover:#e9e9e9}
+:root[data-theme=dark]{--bg:#090909;--surface:#191919;--soft:#ffffff09;--ink:#f5f5f5;--sub:#adadad;--accent:#ff795c;--action:#ff4927;--on-action:#180901;--tint:#42221c;--edge:#ffffff17;--glass:#191919ed;--fill:#262626;--hover:#343434;--shadow:inset 0 1px 0 #ffffff06,0 8px 28px #0002}
+body{background:radial-gradient(ellipse at 50% -30%,#ffffff08,transparent 55%),var(--bg);accent-color:var(--accent)}
 nav{background:transparent;border:0;height:62px}
 nav strong{font-size:20px}
 nav #theme,nav #videos{background:var(--soft);border:1px solid var(--edge)}
@@ -215,8 +215,8 @@ header button.on,#filters button.on{background:linear-gradient(175deg,var(--hove
 header button.on .stepCount{background:var(--accent);color:var(--on-action)}
 header button .stepCount{background:transparent;padding-inline:4px}
 section,#shelf,#workspace,article,dialog,#picker,#autoReview,.typeDialog,#yellowDialog{border-radius:24px}
-[data-theme=dark] :is(dialog,#picker,#autoReview,.typeDialog,#yellowDialog,#refDialog,#wordMenu){background:linear-gradient(145deg,#292927f5,#171717f7);backdrop-filter:blur(35px) saturate(120%);box-shadow:inset 0 1px 0 #ffffff0c,0 22px 70px #0007}
-[data-theme=dark] :is(#shelf,#workspace,main>section){background:linear-gradient(165deg,#1e1e1d 0%,#181818 43%,#161616)}
+[data-theme=dark] :is(dialog,#picker,#autoReview,.typeDialog,#yellowDialog,#refDialog,#wordMenu){background:linear-gradient(145deg,#292929f5,#171717f7);backdrop-filter:blur(35px) saturate(120%);box-shadow:inset 0 1px 0 #ffffff0c,0 22px 70px #0007}
+[data-theme=dark] :is(#shelf,#workspace,main>section){background:linear-gradient(165deg,#1e1e1e 0%,#181818 43%,#161616)}
 #workspace h1,#shelf h2{font-size:23px;font-weight:620;letter-spacing:-.04em}
 #player{background:#030303;border-radius:18px;box-shadow:0 0 0 1px var(--edge)}
 button,.btn,.tabs button,.autoBar button,.toolbar button,#ref,#selection button,.stockCatalog a,#autoReview .watchPair{border-radius:40px}
@@ -257,3 +257,12 @@ button,.btn,.tabs button,.autoBar button,.toolbar button,#ref,#selection button,
 #moods a.btn:hover{background:var(--action);color:var(--on-action)}
 @media(max-width:760px){header:not(:empty){width:95%;border-radius:24px;margin:3px auto 12px}header button{padding:7px 5px;border-radius:20px}nav #new{padding:7px 10px}nav{height:55px}#filters{border-radius:16px}#shelf,#workspace,main section{border-radius:19px}#autoReview .autoItem{padding-inline:3px}}
 @media(max-width:570px){nav strong{font-size:0;gap:0}nav strong svg{width:28px;height:28px}nav #projects{flex:1;max-width:none}}
+
+#autoMark,header button.on .stepCount,#highlightNav button.on,#script span[data-mark]::before,#cards .pinned .pinButton{background:var(--action);color:var(--on-action);font-weight:700}
+[data-theme=dark] #script .assigned:not(.current),[data-theme=dark] #script .assigned{color:#ffad96}
+#assetMeter::-webkit-progress-value{background:var(--action)}
+#autoMark:hover{background:var(--accent)}
+
+nav strong svg{width:34px;height:34px;flex:none}
+nav strong{font-size:20px;letter-spacing:-.045em;font-weight:650;gap:7px}
+@media(max-width:570px){nav strong{font-size:0;gap:0}nav strong svg{width:30px;height:30px}}

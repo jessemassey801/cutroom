@@ -21,3 +21,7 @@ Use the moon or sun button to change appearance. The editor remembers the choice
 ## Cutroom 2.1.0 · Graphite
 
 The editor opens in dark mode with graphite panels, ivory controls and champagne highlights. The sun and moon button switches appearances. Video artwork and exported colors are unchanged.
+
+## Cutroom 2.2.0 · Ember
+
+Red-orange accents on charcoal, with a new Cutroom C and play symbol. The same vector mark appears in the toolbar and the browser tab. Keep cutroom.svg alongside Studio.py.

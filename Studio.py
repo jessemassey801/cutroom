@@ -471,6 +471,7 @@ def action(op,d):
 class Handler(B.Handler):
     def do_GET(self):
         op=self.route()
+        if op=='cutroom.svg':return self.send((root/'cutroom.svg').read_bytes(),'image/svg+xml')
         if op=='':return self.send((root/'studio.html').read_bytes().replace(b'<link rel="stylesheet" href="design.css">', b'<style>'+ (root/'design.css').read_text('utf-8-sig').encode() + b'</style>'),'text/html; charset=utf-8')
         if op in ('animation-0.png','animation-1.png','animation-2.png'):return self.send((root/op).read_bytes(),'image/png')
         if op=='storyblocks.json':return self.send(json.loads((root/'storyblocks.json').read_text('utf8')))
