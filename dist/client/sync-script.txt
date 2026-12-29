@@ -1,0 +1,62 @@
+// Cutroom review sync. Keep this Apps Script project private.
+// In Project Settings > Script properties set NOTION_TOKEN and SOURCE_ID.
+// Run setup once, then copy CUTROOM_PAIRING from Script properties to Links in Cutroom.
+const site = 'https://cutroom-ember-v3-rafly.regal-frost-7736.chatgpt.site'
+function post(url, body, headers) {
+  const response = UrlFetchApp.fetch(url, {method:'post', contentType:'application/json',
+    headers, payload:JSON.stringify(body), followRedirects:false, muteHttpExceptions:true})
+  const status = response.getResponseCode()
+  if(status < 200 || status >= 300) throw Error('Sync request failed on '+url.split('/')[2]+' (HTTP '+status+'). Check access and retry.')
+  return JSON.parse(response.getContentText())
+}
+function notion(path, body) {
+  const token=PropertiesService.getScriptProperties().getProperty('NOTION_TOKEN')
+  if(!token)throw Error('Set NOTION_TOKEN in Script properties.')
+  return post('https://api.notion.com/v1/'+path,body,{Authorization:'Bearer '+token,'Notion-Version':'2025-09-03'})
+}
+function channel(action,data,reader) {
+  return post(site+'/reviews/channel/'+action,data,{'x-cutroom':'review','x-owner':reader||'setup'})
+}
+function sourceId() {
+  const id=PropertiesService.getScriptProperties().getProperty('SOURCE_ID')
+  if(!id||!/^[a-f0-9-]{32,36}$/i.test(id))throw Error('Set SOURCE_ID.')
+  return id
+}
+function findDraft(link) {
+  return notion('data_sources/'+sourceId()+'/query',{page_size:1,filter:{property:'Edit Link',url:{equals:link}}}).results.length>0
+}
+function setup() {
+  findDraft(site+'/review.html#connection-check')
+  const props=PropertiesService.getScriptProperties()
+  if(!props.getProperty('CUTROOM_READER')){
+    const pair=channel('pair',{})
+    props.setProperties({CUTROOM_READER:pair.reader,CUTROOM_PAIRING:pair.writer})
+  }
+  if(!ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='syncDrafts')){
+    ScriptApp.newTrigger('syncDrafts').timeBased().everyMinutes(5).create()
+  }
+  syncDrafts()
+}
+function syncDrafts() {
+  const lock=LockService.getScriptLock()
+  if(!lock.tryLock(1000))return
+  try {
+    const reader=PropertiesService.getScriptProperties().getProperty('CUTROOM_READER')
+    if(!reader)throw Error('Run setup first.')
+    const {events}=channel('read',{},reader)
+    for(const row of events){
+      if(!/^[a-f0-9]{32}$/.test(row.link))throw Error('Invalid draft')
+      const link=site+'/review.html#'+row.link
+      if(!findDraft(link)){
+        Utilities.sleep(450)
+        notion('pages',{parent:{type:'data_source_id',data_source_id:sourceId()},properties:{
+          'Project Name':{title:[{text:{content:row.title}}]},
+          'Status':{status:{name:'Needs Script Edits'}},
+          'Edit Link':{url:link}
+        }})
+      }
+      channel('ack',{id:row.id},reader)
+      Utilities.sleep(450)
+    }
+  }finally{lock.releaseLock()}
+}

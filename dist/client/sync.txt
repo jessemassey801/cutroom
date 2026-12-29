@@ -1,0 +1,25 @@
+Cutroom | One-time Notion setup
+
+1. A Notion workspace owner creates an internal connection in the developer portal.
+   https://developers.notion.com/guides/connections-and-tokens/internal-connections
+   Allow Read content and Insert content for the video tracker only.
+   Required columns: Project Name (title), Status (Needs Script Edits), Edit Link (URL).
+2. Create a private standalone project at https://script.google.com/create
+   Replace the starter code with the contents of /sync-script.txt on this site.
+   Under Project Settings > Script properties, set NOTION_TOKEN to the connection
+   secret and SOURCE_ID to the tracker data source ID. Do not share this project.
+3. Save, select setup in the editor and run it. Authorize the trigger and external requests.
+   Refresh Project Settings. Copy CUTROOM_PAIRING, never CUTROOM_READER or NOTION_TOKEN.
+4. In Cutroom open Links > Notion sync. Paste the pairing code and enable sharing
+   on each browser you use. Keep that code private. It permits sending drafts to the tracker.
+5. Import a new video and keep the tab open until the review upload finishes.
+   The script checks every five minutes. It creates one row per review link.
+   Publish Date and Drive Link stay manual. Revisions should use the same review link.
+   The review includes the initial transcript and may contain words awaiting review.
+   Anyone with the link can see it and suggest edits. Check tracker visibility first.
+
+Troubleshooting
+Check Executions in Apps Script for failed runs. Fix access and run syncDrafts again.
+If a draft failed to upload, open the project and use Links > Notion sync > Retry pending sync.
+Turning sharing off stops future uploads on this browser. Remove the syncDrafts trigger
+in Google Apps Script to stop polling. Revoke a review from Links to disable its URL.
