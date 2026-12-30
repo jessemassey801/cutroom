@@ -11,7 +11,7 @@ function project(text){
  return {words:text.split(' ').map((t,i)=>({t,a:i*8,b:i*8+7,cut:false})),scenes:[],silences:[],frames:300}
 }
 test('release and mandatory import path',()=>{
- assert.equal(JSON.parse(file('version.json')).version,'3.9.6')
+ assert.equal(JSON.parse(file('version.json')).version,'3.10.7')
  assert.match(source,/cleanFirstCut\(x\)[\s\S]*await newProjectWrite\(x,media\)/)
  assert.match(file('transcript.js'),/p.firstCut\)await automaticDraft/)
 })
@@ -52,4 +52,31 @@ test('tracker requires owner proof and avoids duplicate links',async t=>{
  assert.equal(writes.length,1)
  assert.equal(writes[0].properties.Status.status.name,'Needs Script Edits')
  assert.equal(writes[0].properties['Edit Link'].url,origin+'/review.html#'+id)
+})
+
+test('existing gap settings survive cleanup',()=>{
+ const x=project('One two three')
+ x.gapTargetFrames=6
+ context.cleanFirstCut(x)
+ assert.equal(x.gapTargetFrames,6)
+})
+test('legacy reviews list every revision and serve the matching video without writes',async()=>{
+ const ids=['a','b','c'].map(c=>c.repeat(32))
+ const versions=ids.map((key,i)=>({key,version:i+1,created:100+i}))
+ const bucket={
+  head:async key=>key.endsWith('/video')?{size:2}:{customMetadata:{count:'3'}},
+  get:async key=>{
+   const i=ids.findIndex(id=>key==='reviews/'+id+'/video')
+   if(i>=0)return {body:Uint8Array.of(i,42)}
+   assert.equal(key,'reviews/'+ids[0]+'/review.json')
+   return {json:async()=>({...versions[0],versions:versions.slice(1)})}
+  }
+ }
+ const read=async(id,action)=>worker.fetch(new Request('https://cutroom.example/reviews/'+id+'/'+action,{headers:{'x-cutroom':'review'}}),{BUCKET:bucket})
+ assert.deepEqual(await (await read(ids[0],'versions')).json(),{versions})
+ for(const [i,id] of ids.entries()){
+  const movie=await read(id,'movie')
+  assert.equal(movie.status,200)
+  assert.deepEqual(new Uint8Array(await movie.arrayBuffer()),Uint8Array.of(i,42))
+ }
 })

@@ -12,6 +12,18 @@ async function storeOp(name,method,...args){
  const r=tx.objectStore(name)[method](...args)
  return new Promise((ok,no)=>{tx.oncomplete=()=>ok(r.result);tx.onabort=()=>no(tx.error||Error('Storage full. Export a backup.'))})
 }
+async function readProjectMedia(id){
+ const tx=(await db).transaction(['projects','files'],'readonly')
+ const range=IDBKeyRange.bound(id+'/',id+'/\uffff')
+ const project=tx.objectStore('projects').get(id),media=tx.objectStore('files')
+ // Ordered keys and blobs come from one consistent snapshot, even across tabs.
+ const keys=media.getAllKeys(range),blobs=media.getAll(range)
+ await new Promise((ok,no)=>{tx.oncomplete=ok;tx.onabort=()=>no(tx.error||Error('Unable to read project files.'))})
+ if(!project.result||project.result.trash)throw Error('Reopen the video library to select a saved project.')
+ resetFiles()
+ keys.result.forEach((key,i)=>bindFile(key.slice(id.length+1),blobs.result[i]))
+ return project.result
+}
 function bindFile(key,blob){
  if(urls.has(key))URL.revokeObjectURL(urls.get(key))
  files.set(key,blob);urls.set(key,URL.createObjectURL(blob))
@@ -64,7 +76,7 @@ function transfer(){
 function options(file){
  wait('')
  return new Promise(resolve=>{
- const d=sheet('Prepare transcript','<video id="instantPreview" preload="auto" playsinline controls style="display:block;width:100%;max-height:32vh;background:#080808;border-radius:15px"></video><p id="fileStatus">Opening video on this device…</p><p id="compat" role="status"></p><p id="deviceCheck">Checking local storage and encoders…</p><div id="importSettings"><label>Speech language <select id="lang"><option>English</option><option>Indonesian</option><option>Spanish</option><option>French</option><option>German</option><option>Japanese</option><option>Portuguese</option></select></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" checked id="lastTakeOnly">Keep last matching take · review changed endings</label><label><input id="importFillers" type="checkbox" checked> Cut filler words on import (um, uh, erm)</label><label><input id="importRepeats" type="checkbox" checked> Cut immediate repeats</label><label><input id="importGaps" type="checkbox" checked> Shorten pauses over 0.6s to '+(defaultGapFrames/30).toFixed(2)+'s</label><p>These settings apply to every new import. Review ambiguous phrases in yellow. Use Clean up to compare takes before applying more cuts.</p><label>Optional timed transcript instead of speech recognition<input id="subs" type="file" accept=".srt,.vtt"></label><div class="row"><button class="primary" id="startSpeech">Start editing</button><button id="cancelImport">Cancel</button></div></div><p id="importProgress" style="white-space:pre-line;line-height:1.8;font-variant-numeric:tabular-nums" role="status" hidden></p>')
+ const d=sheet('Prepare transcript','<video id="instantPreview" preload="auto" playsinline controls style="display:block;width:100%;max-height:32vh;background:#080808;border-radius:15px"></video><p id="fileStatus">Opening video on this device…</p><p id="compat" role="status"></p><p id="deviceCheck">Checking local storage and encoders…</p><div id="importSettings"><label>Speech language <select id="lang"><option>English</option><option>Indonesian</option><option>Spanish</option><option>French</option><option>German</option><option>Japanese</option><option>Portuguese</option></select></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" checked id="lastTakeOnly">Keep last matching take · review changed endings</label><label><input id="importFillers" type="checkbox" checked> Cut filler words on import (um, uh, erm)</label><label><input id="importRepeats" type="checkbox" checked> Cut immediate repeats</label><label><input id="importGaps" type="checkbox" checked> Shorten pauses over 0.6s to '+(firstCutGapFrames/30).toFixed(2)+'s</label><p>These settings apply to every new import. Review ambiguous phrases in yellow. Use Clean up to compare takes before applying more cuts.</p><label>Optional timed transcript instead of speech recognition<input id="subs" type="file" accept=".srt,.vtt"></label><div class="row"><button class="primary" id="startSpeech">Start editing</button><button id="cancelImport">Cancel</button></div></div><p id="importProgress" style="white-space:pre-line;line-height:1.8;font-variant-numeric:tabular-nums" role="status" hidden></p>')
  for(const id of ['lastTakeOnly','importFillers','importRepeats','importGaps']){const input=$(id);input.checked=true;input.disabled=true}
  const v=$('instantPreview'),notice=$('fileStatus'),compat=$('compat')
  let started=false
@@ -353,7 +365,8 @@ function quietRanges(x){
 function gapPlan(x,base){
  const plans=[]
  if(!x.silences?.length)return plans
- let k=0
+ let k=0,wi=0
+ const spoken=x.words.filter(w=>!w.cut)
  for(const [a,b] of quietRanges(x)){
  const start=Math.max(0,a-4),end=Math.min(x.frames,b+5),id=a+'-'+b
  while(k<base.length&&base[k][1]<=start)k++
@@ -364,9 +377,9 @@ function gapPlan(x,base){
  parts.push([lo,hi]);max+=hi-lo
  automatic+=Math.max(0,Math.min(b,hi)-Math.max(a,lo))
  }
- const value=x.gapKeeps?.[id],manual=Number.isSafeInteger(value)&&value>=0
+ const value=x.gapKeeps?.[id],manual=Number.isFinite(value)&&value>=0
  // Individual decisions override the bulk target, including explicit zero.
- const bulk=x.gaps&&automatic>0&&Number.isSafeInteger(x.gapTargetFrames)&&x.gapTargetFrames>=0
+ const bulk=x.gaps&&automatic>0&&Number.isFinite(x.gapTargetFrames)&&x.gapTargetFrames>=0
  const limit=end-start
  const restore=manual&&x.gapRestores?.[id]===true&&value>max
  let keep=manual?Math.min(restore?limit:max,value):bulk?Math.min(max,x.gapTargetFrames):x.gaps?max-automatic:max
@@ -404,7 +417,7 @@ function gapPlan(x,base){
  if(keep<max){
  let cursor=0
  const split=manual?x.gapOffsets?.[id]:bulk&&x.joinPlan?.[id]?.keep===keep?x.joinPlan[id].left:null
- const left=tail?keep:head?0:Number.isInteger(split)&&split>=0&&split<=keep?split:Math.floor(keep/2)
+ const left=tail?keep:head?0:Number.isInteger(split)&&split>=0&&split<=keep?split:keep<1?keep/2:Math.floor(keep/2)
  const right=max-keep+left
  if(!manual&&!bulk&&!head&&!tail)cuts.push([a,b])
  else for(const [lo,hi] of parts){
@@ -412,6 +425,23 @@ function gapPlan(x,base){
  if(to>from)cuts.push([from,to])
  cursor+=hi-lo
  }
+ }
+ // Limit each pause cut to measured quiet outside all retained words.
+ while(wi<spoken.length&&spoken[wi].b<=start)wi++
+ if(cuts.length&&spoken[wi]?.a<end){
+  const safe=[]
+  for(const [lo,hi] of cuts){
+   let at=lo
+   for(let j=wi;j<spoken.length&&spoken[j].a<hi;j++){
+    const w=spoken[j]
+    if(w.b<=at)continue
+    if(w.a>at)safe.push([at,w.a])
+    at=Math.max(at,w.b)
+   }
+   if(at<hi)safe.push([at,hi])
+  }
+  cuts.splice(0,cuts.length,...safe)
+  keep=Math.round((max-safe.reduce((n,[l,h])=>n+h-l,0))*1600)/1600
  }
  plans.push({a,b,id,start,end,max,limit,keep,manual,automatic,interior,cuts,reopen,cut:keep<limit})
  }
@@ -504,7 +534,7 @@ function keptParts(x,removed){
 }
 async function refreshTimeline(x){
  const blob=files.get(previewSource(x))
- if(!x.edgeQuiet&&blob&&blob.size<128*1024*1024&&x.frames<=30*600&&x.words.some((w,i)=>w.cut&&x.words[i+1]?.cut===false&&x.words[i+1].b-x.words[i+1].a>=8)){
+ if(!x.silences&&!x.edgeQuiet&&blob&&blob.size<128*1024*1024&&x.frames<=30*600&&x.words.some((w,i)=>w.cut&&x.words[i+1]?.cut===false&&x.words[i+1].b-x.words[i+1].a>=8)){
  try{
  const raw=await audioBuffer(blob,16000)
  const samples=new Float32Array(raw.length)
@@ -539,11 +569,11 @@ function bulkGapDialog(mutate){
  const initial=p.gapTargetFrames??(p.gaps?9:defaultGapFrames)
  const limit=Math.max(30,longest,initial)
  const dialog=sheet('Clean gaps',`
- <p>Shorten pauses over 0.6s to the length you choose. Shorter pauses stay unchanged. Automatic edits skip trims under 0.13s within a shot.</p>
+ <p>Shorten pauses over 0.6s to the length you choose. Shorter pauses stay unchanged. Extra time stays wherever a word overlaps a pause. Automatic edits skip trims under 0.13s within a shot.</p>
  <div class="bulkPause">
  <div class="bulkHeading"><label for="bulkSeconds">Pause to leave</label>
  <div><input id="bulkSeconds" type="number" inputmode="decimal" min="0" step="any" aria-describedby="gapSummary"> s</div></div>
- <input id="bulkRange" type="range" min="0" step="1" aria-label="Pause to leave in seconds">
+ <input id="bulkRange" type="range" min="0" step="0.1" aria-label="Pause to leave in seconds">
  <div id="bulkPresets" class="row"></div>
  </div>
  <p id="gapSummary" aria-live="polite"></p>
@@ -565,8 +595,9 @@ function bulkGapDialog(mutate){
  if(!typing)seconds.value=fmt(frames)
  slider.setAttribute('aria-valuetext',fmt(frames)+' seconds')
  let changed=0,saved=0
+ const planned=new Map(gapPlan({...p,gaps:true,gapTargetFrames:frames,joinPlan:{}},keptParts(p,wordCuts(p)).kept).map(g=>[g.id,g]))
  for(const g of eligible){
- const keep=g.interior&&g.max-frames<4?g.max:Math.min(frames,g.max)
+ const keep=planned.get(g.id).keep
  if(keep!==g.keep)changed++
  saved+=g.keep-keep
  }
@@ -574,7 +605,7 @@ function bulkGapDialog(mutate){
  summary.textContent=changed?changed+(changed===1?' gap':' gaps')+' will change · '+fmt(Math.abs(saved))+'s '+(saved<0?'longer':'shorter'):'No gaps would change.'
  apply.disabled=!changed||p.editedFrames-saved<=0
  }
- for(const n of [0,defaultGapFrames,6,9,15,30]){
+ for(const n of [0,defaultGapFrames,3,6,9,15,30]){
  const b=el('button',n===defaultGapFrames?fmt(n)+'s':Number(fmt(n))+'s')
  b.type='button';b.value=n;b.onclick=()=>preview(n);presets.append(b)
  }
@@ -583,7 +614,7 @@ function bulkGapDialog(mutate){
  if(!seconds.value||!seconds.validity.valid){
  apply.disabled=true;summary.textContent='Enter a duration from 0 to '+seconds.max+' seconds.';return
  }
- preview(Math.round(seconds.valueAsNumber*30),true)
+ preview(Math.round(seconds.valueAsNumber*300)/10,true)
  }
  seconds.onchange=()=>{if(!apply.disabled)seconds.value=fmt(Number(slider.value))}
  seconds.onkeydown=e=>{if(e.key==='Enter'&&!apply.disabled)apply.click()}
@@ -826,7 +857,8 @@ async function combineScene(s){
  s.stale=false
  s.kind=(v||t)?.kind||'Highlight';s.file=(v||t)?.file||'';s.credit=v?.credit
  if(t&&(!v||v.file)&&(!t.file||v)){
- const blob=await renderRange(s.i,s.j,{base:v?.file,title:t})
+ const paired=v?.recipe?.style===505&&t.kind===listStyle
+ const blob=await renderRange(s.i,s.j,paired?{speaker:v.recipe,title:t}:{base:v?.file,title:t})
  s.file=await saveFile(blob,'scene-'+uid()+'.mp4')
  }
 }
@@ -837,12 +869,10 @@ async function browserRequest(op,d,file,history){
  if(key==='upload')return id==='new'?createProject(file):{file:await saveFile(file,'upload-'+uid()+'.'+ext.replace(/\W/g,''))}
  if(key==='projects'||key==='trash')return (await storeOp('projects','getAll')).filter(x=>!!x.trash===(key==='trash')).sort((a,b)=>b.updated-a.updated).map(({editHistory,...x})=>({...x,duration:x.frames/30,scenes:x.scenes.length}))
  if(key==='state'){
- const x=await storeOp('projects','get',id);resetFiles()
- for(const k of await storeOp('files','getAllKeys',IDBKeyRange.bound(id+'/',id+'/\uffff')))bindFile(k.slice(id.length+1),await storeOp('files','get',k))
+ const x=await readProjectMedia(id)
  if(files.has('edit-proxy.mp4'))x.proxy='edit-proxy.mp4'
  if(!x.silences&&x.gaps){x.gaps=false;timeline(x);x.output=''}
- await readSourceFormat(x)
- await refreshTimeline(x)
+ await Promise.all([readSourceFormat(x),refreshTimeline(x)])
  x.pins=pins;bindFile('transcript.txt',new Blob([x.words.filter(w=>!w.cut).map(w=>w.t).join(' ')]))
  return x
  }
@@ -868,7 +898,7 @@ async function browserRequest(op,d,file,history){
  if(key==='speaker')return {file:await saveFile(await renderRange(d.i,d.j,{speaker:d}),'scene-'+uid()+'.mp4')}
  historyFor(p)
  const x=structuredClone(p),s=x.scenes.find(r=>r.i===d.i)
- if((await storeOp('projects','get',x.id)).version!==x.version)throw Error('Project changed in another tab. Reload it first.')
+ if(key!=='edit'&&(await storeOp('projects','get',x.id)).version!==x.version)throw Error('Project changed in another tab. Reload it first.')
  let movie
  switch(key){
  case 'generate':movie=await generateCut(x,d.size,d.fps);break
@@ -888,7 +918,7 @@ async function browserRequest(op,d,file,history){
  await refreshTimeline(x);await alignScenes(x);break
  }
  case 'edit':Object.assign(x,d);await refreshTimeline(x);await alignScenes(x);break
- case 'music':Object.assign(x,{fades:d.fades||x.fades,duck:!!d.duck,music:d.file,loopSeconds:d.loopSeconds,track:d.track,volume:Number(d.volume)});break
+ case 'music':Object.assign(x,{fades:d.fades||x.fades,duck:!!d.duck,music:d.file,musicRange:d.musicRange||null,loopSeconds:d.loopSeconds,track:d.track,volume:Number(d.volume)});break
  case 'library':x.library.push(d);break
  case 'resize-highlight':{
   const target=x.scenes.find(r=>r.i===d.from.i&&r.j===d.from.j)
@@ -933,7 +963,7 @@ async function browserRequest(op,d,file,history){
  item.file=await saveFile(blob,'upload-'+uid()+'.'+ref.url.split('.').pop().replace(/\W/g,''));item.credit=ref
  }
  if(d.slot==='type'||d.kind==='Typography')a.layers.type={...item,art:d.art||d.file,sequence:d.sequence,custom:d.custom??'',back:d.back,level:d.level}
- else if(!d.marker){delete a.framing;a.reviewRoll=!!d.reviewRoll;a.layers.visual=d.art?{...item,art:d.art,recipe:d.recipe}:item}
+ else if(!d.marker){delete a.framing;a.reviewRoll=!!d.reviewRoll;a.layers.visual=(d.art||d.recipe)?{...item,art:d.art,recipe:d.recipe}:item}
  await combineScene(a);break
  }
  default:throw Error('Unsupported action '+key)

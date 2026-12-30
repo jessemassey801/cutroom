@@ -58,7 +58,8 @@ function cleanupRows(x){
  const takes=earlierTakes(x.words,x.scenes)
  return [...takes,...speechCandidates(x.words,x.scenes).filter(r=>r.key!=='retake')]
 }
-const defaultGapFrames=3 // Three frames on the 30 fps edit timeline retain 0.10 seconds.
+const firstCutGapFrames=3 // Jesse’s 0.10 s import setting at 30 fps.
+const defaultGapFrames=0.6 // 20 ms, or 960 audio samples at 48 kHz.
 function applyPlan(d,rows,quiet){
  if(quiet){d.gaps=true;d.gapTargetFrames??=defaultGapFrames}
  for(const r of rows)for(let i=r.i;i<r.j;i++){
@@ -71,9 +72,10 @@ function cleanFirstCut(x){
  if(!Array.isArray(x.silences))throw Error('Cannot measure pauses. Check the recording’s audio track.')
  const allowed=new Set(['retake','filler','repeat','note'])
  const rows=cleanupRows(x).filter(r=>allowed.has(r.key))
+ x.gapTargetFrames??=firstCutGapFrames
  applyPlan(x,rows,true)
  if(x.words.every(w=>w.cut))throw Error('Cleanup found no usable take. Check the transcript and try again.')
- x.firstCut={version:'3.9.6',removed:x.words.filter(w=>w.cut).length}
+ x.firstCut={version:'3.10.7',removed:x.words.filter(w=>w.cut).length}
 }
 async function newProjectWrite(x,entries){
  const total=entries.reduce((n,[key,b])=>n+b.size,0)

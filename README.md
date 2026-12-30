@@ -1,8 +1,8 @@
-# Cutroom 3.9.6 · Jesse Massey
+# Cutroom 3.10.7 · Jesse Massey
 
-[Open Jesse’s private Cutroom editor](https://jesse-massey-cutroom.regal-frost-7736.chatgpt.site/) · [Development branch](https://github.com/jessemassey801/cutroom/tree/main) · [3.9.2 rollback](https://github.com/jessemassey801/cutroom/tree/cutroom-v3.9)
+[Open Jesse’s private Cutroom editor](https://jesse-massey-cutroom.regal-frost-7736.chatgpt.site/) · [Development branch](https://github.com/jessemassey801/cutroom/tree/main) · [3.9.6 rollback](https://github.com/jessemassey801/cutroom/tree/backup/jesse-3.9.6-cc26cad) · [3.9.2 rollback](https://github.com/jessemassey801/cutroom/tree/cutroom-v3.9)
 
-Jesse Massey maintains this edition on `main`. It starts from [Cutroom v3.9.6 by raflytambunan77](https://github.com/raflytambunan77/cutroom/tree/4ffaed5005e2c932cbf0e2f895a1629c686ec2b4). Review upstream changes individually. Do not automatically merge or deploy upstream releases.
+Jesse Massey maintains this edition on `main`. This edition incorporates [Cutroom v3.10.7 by raflytambunan77](https://github.com/raflytambunan77/cutroom/tree/f1745881f0dd267ae8d1d8b578b36f005040698f). Review upstream changes individually. Do not automatically merge or deploy upstream releases.
 
 ## First cuts
 

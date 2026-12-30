@@ -82,7 +82,7 @@
   write(id,{...link,rev,version:x.version,parts:media.map(m=>m.part)})
   return 'Synced. You can continue on another device.'
  }
- async function receive(c,code,id,link,copy=false){
+ async function receive(c,code,id,link,copy=false,fromLink=false){
   checkDraft()
   const {x,media,rev,page:step}=await snapshot(c)
   const fresh=!link||copy
@@ -119,10 +119,10 @@
    }
   })
   if(!copy)write(localId,{code,rev,version:x.version,parts:media.map(m=>m.part)})
-  await init(localId,[1,2,3].includes(step)?step:1)
+  await init(localId,!fromLink&&[1,2,3].includes(step)?step:1)
   return copy?'Opened an independent copy.':'Latest saved project opened.'
  }
- async function sync(id,manual=false){
+ async function sync(id,manual=false,fromLink=false){
   const link=read(id)
   if(!link)return
   const c=await connect(link.code)
@@ -134,7 +134,7 @@
    if(local.version!==link.version)throw Error(conflict)
    if(!manual){label(id,'New edits ↓');return}
    if(local.version!==p?.version)throw Error('Reopen the project first.')
-   return receive(c,link.code,id,link)
+   return receive(c,link.code,id,link,false,fromLink)
   }
   if(local.version!==link.version)return upload(id,link,c)
   return 'Up to date. Ready on your other devices.'
@@ -167,6 +167,76 @@
  window.addEventListener('beforeunload',e=>{
   if(running||p&&read(p.id)&&read(p.id).version!==p.version){e.preventDefault();e.returnValue=true}
  })
+ $('shareHub').onclick=()=>{
+  if(!p||busy||running)return msg('Wait for the current operation to finish.')
+  const project=p
+  const d=sheet('Share','<p></p><button class="choice" id="shareEditChoice"><b>01</b><strong>Editing link</strong><span>Transcript · Full access to the synced project and original footage.</span></button><button class="choice" id="shareReviewChoice"><b>04</b><strong>Review link</strong><span>Review · Choose who can suggest changes, comment or just watch.</span></button><button id="shareCancel">Cancel</button>')
+  d.classList.add('shareChoices')
+  d.querySelector('p').textContent=project.title
+  $('shareCancel').onclick=()=>d.close()
+  function choose(edit){
+   if(busy||running||p!==project)return d.querySelector('p').textContent='Project changed or saving. Close and try again.'
+   try{checkDraft()}catch(e){d.querySelector('p').textContent=e.message;return}
+   d.close()
+   if(edit)return window.shareSyncedProject(project)
+   if(page!==4)go(4)
+   if(page!==4)return
+   const share=$('shareRender')
+   if(share?.disabled)return msg('Keep at least one timed word to share a review.',true)
+   share?.click()
+  }
+  $('shareEditChoice').onclick=()=>choose(true)
+  $('shareReviewChoice').onclick=()=>choose(false)
+ }
+ window.shareSyncedProject=x=>{
+  const d=sheet('Share editable project','<strong id="sharedTitle"></strong><p>Anyone with this private link can download the original footage, edit this synced project and remove the cloud copy. Share only with a trusted editor. Work on one device at a time.</p><p>Use Share on the Review page for comments and suggestions.</p><p id="deviceStatus" role="status"></p><input id="projectLink" hidden readonly aria-label="Project link" style="width:100%"><div class="row"><button class="primary" id="makeProjectLink"></button><button id="closeProjectLink">Close</button></div>')
+  $('sharedTitle').textContent=x.title
+  const make=$('makeProjectLink'),close=$('closeProjectLink'),field=$('projectLink')
+  close.onclick=()=>d.close()
+  make.textContent=read(x.id)?'Get project link':'Enable sync and create link'
+  d.oncancel=e=>{if(make.disabled)e.preventDefault()}
+  make.onclick=async()=>{
+   if(field.value){
+    try{await navigator.clipboard.writeText(field.value);progress('Private project link copied.')}
+    catch{field.focus();field.select();progress('Copy the selected link.')}
+    return
+   }
+   if(busy||running)return progress('A save is running. Try again shortly.')
+   running=true;busy=true;make.disabled=close.disabled=true
+   try{
+    if(p?.id===x.id)checkDraft()
+    const local=await storeOp('projects','get',x.id)
+    if(!local||local.trash||local.version!==x.version)throw Error('Reopen Videos to share the latest saved edit.')
+    if(!read(x.id))write(x.id,{code:hex(crypto.getRandomValues(new Uint8Array(32))),rev:'new',version:-1,parts:[]})
+    progress('Checking project and media…')
+    const status=await sync(x.id)
+    const link=read(x.id)
+    if(!link||!status||link.version!==x.version)throw Error('Open this video and choose Sync now in Devices to get newer edits first.')
+    field.value=location.origin+location.pathname+'#project='+link.code
+    field.hidden=false
+    make.textContent='Copy project link'
+    label(x.id,'Synced ✓')
+    progress('Ready. Saved changes will sync through this link.')
+   }catch(e){progress(e.message);if(read(x.id))label(x.id,'Check sync')}
+   finally{running=false;busy=false;make.disabled=close.disabled=false}
+  }
+ }
+ function incoming(){
+  const match=/^#project=([a-f0-9]{64})$/.exec(location.hash)
+  if(!match)return
+  history.replaceState(history.state,'',location.pathname+location.search)
+  const d=sheet('Open synced project?','<p>This link lets you edit the same project as the sender. Only open links from someone you trust. Original media will download to this browser. Work on one device at a time.</p><div class="row"><button id="acceptProjectLink" class="primary">Open synced project</button><button id="declineProjectLink">Cancel</button></div>')
+  $('declineProjectLink').onclick=()=>d.close()
+  $('acceptProjectLink').onclick=()=>{
+   if(busy||running)return alert('Finish the current operation and try again.')
+   d.close();d.remove()
+   $('portable').click()
+   $('deviceInput').value=match[1]
+   $('deviceOpen').openProject(true)
+  }
+ }
+ window.addEventListener('hashchange',incoming)
+ window.addEventListener('load',incoming,{once:true})
  $('portable').onclick=()=>{
   const id=p?.id,link=id&&read(id)
   const d=sheet('Continue on another device',`
@@ -190,12 +260,17 @@
    if(primary)b.className='primary'
    $('deviceCurrent').append(b);return b
   }
-  async function action(fn){
+  async function action(fn,fromLink=false){
    if(running||busy)return progress('Another operation is running. Please try again shortly.')
    running=true;busy=true;progress('Checking saved changes…')
    for(const b of d.querySelectorAll('button'))b.disabled=true
    try{
     const message=await fn()
+    if(message&&fromLink){
+     if(page!==1)go(1)
+     d.close();d.remove();label(p.id,'Synced ✓');msg('Synced project opened in Transcript.')
+     return
+    }
     if(message){
      if(p?.id!==id||!!read(id)!==!!link){d.close();d.remove();$('portable').click()}
      progress(message)
@@ -237,7 +312,8 @@
   }
   $('copyDevice').onclick=async()=>{try{await navigator.clipboard.writeText($('myDeviceCode').value);progress('Code copied. Keep it private.')}catch{$('myDeviceCode').type='text';$('myDeviceCode').select()}}
   $('showDevice').onclick=e=>{const field=$('myDeviceCode');field.type=field.type==='password'?'text':'password';e.target.textContent=field.type==='text'?'Hide':'Show'}
-  $('deviceOpen').onclick=()=>action(async()=>{
+  $('deviceOpen').onclick=()=>$('deviceOpen').openProject(false)
+  $('deviceOpen').openProject=fromLink=>action(async()=>{
    checkDraft()
    const code=$('deviceInput').value.trim().toLowerCase()
    const c=await connect(code)
@@ -245,10 +321,10 @@
    if(existing){
     if(existing.trash)throw Error('Restore this project from Trash first.')
     if(existing.id!==id)await init(existing.id)
-    return sync(existing.id,true)
+    return sync(existing.id,true,fromLink)
    }
-   return receive(c,code)
-  })
+   return receive(c,code,undefined,undefined,false,fromLink)
+  },fromLink)
   $('offlineTransfer').onclick=()=>{d.close();transfer()}
   $('deviceDone').onclick=()=>d.close()
  }
