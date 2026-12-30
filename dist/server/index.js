@@ -1,4 +1,4 @@
-import {configured,syncReview} from './tracker.js'
+import {configured,syncReview,checkTracker} from './tracker.js'
 const chunk=8*1024*1024, token=()=>crypto.randomUUID().replaceAll('-','')
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cross-Origin-Resource-Policy':'same-origin'}
 function send(data,status=200){return Response.json(data,{status,headers})}
@@ -138,6 +138,7 @@ async function channel(req,bucket,action){
  return send({events})
 }
 async function serve(req,bucket,url,env){
+ if(url.pathname==='/reviews/tracker/check' && req.method==='GET')return send(await checkTracker(env))
  if(url.pathname==='/reviews/tracker' && req.method==='GET')return send({enabled:configured(env)})
  const [, ,id,action,part]=url.pathname.split('/')
  const write=req.method==='POST'
