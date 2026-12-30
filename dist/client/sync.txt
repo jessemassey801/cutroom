@@ -1,4 +1,7 @@
-Cutroom | One-time Notion setup
+Cutroom | Jesse Massey
+For the private site, configure NOTION_TOKEN and SOURCE_ID as server secrets with the site owner. New imports will sync after cleanup. Never share a token in chat or commit it to Git. Verify the tracker row before using a link.
+
+The following alternative uses Google Apps Script and requires a host reachable from Apps Script. Use a separate pairing per deployment.
 
 1. A Notion workspace owner creates an internal connection in the developer portal.
    https://developers.notion.com/guides/connections-and-tokens/internal-connections
@@ -15,7 +18,7 @@ Cutroom | One-time Notion setup
 5. Import a new video and keep the tab open until the review upload finishes.
    The script checks every five minutes. It creates one row per review link.
    Publish Date and Drive Link stay manual. Revisions should use the same review link.
-   The review includes the initial transcript and may contain words awaiting review.
+   The review includes the cleaned transcript and may contain words awaiting review.
    Anyone with the link can see it and suggest edits. Check tracker visibility first.
 
 Troubleshooting

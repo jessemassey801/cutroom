@@ -1,7 +1,7 @@
 // Cutroom review sync. Keep this Apps Script project private.
 // In Project Settings > Script properties set NOTION_TOKEN and SOURCE_ID.
 // Run setup once, then copy CUTROOM_PAIRING from Script properties to Links in Cutroom.
-const site = 'https://cutroom-ember-v3-rafly.regal-frost-7736.chatgpt.site'
+const site = 'https://jesse-massey-cutroom.regal-frost-7736.chatgpt.site'
 function post(url, body, headers) {
   const response = UrlFetchApp.fetch(url, {method:'post', contentType:'application/json',
     headers, payload:JSON.stringify(body), followRedirects:false, muteHttpExceptions:true})

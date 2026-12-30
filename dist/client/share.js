@@ -97,7 +97,7 @@ function notionTracker(){
  code.setAttribute('aria-label','Private pairing code')
  const setup=el('a','Setup instructions')
  setup.href='/sync.txt';setup.target='_blank';setup.rel='noopener'
- box.append(title,el('p','Every new import on this browser uploads a review draft and timed transcript before yellow-word review. Anyone with the link can view and suggest edits. A public tracker makes the draft public. Only pair your own automation.'),setup,el('p','Use the pairing code from your private script. Never paste a Notion token here.'),code,toggle,info)
+ box.append(title,el('p','Every new import on this browser uploads a review draft and timed transcript after first-cut cleanup. Anyone with the link can view and suggest edits. A public tracker makes the draft public. Only pair your own automation.'),setup,el('p','Use the pairing code from your private script. Never paste a Notion token here.'),code,toggle,info)
  toggle.onclick=async()=>{
    if(active()){localStorage.removeItem(trackerKey);refresh();info.textContent='Off. Existing drafts and queued rows remain.';return}
    const value=code.value.trim()
@@ -110,7 +110,21 @@ function notionTracker(){
    }catch(e){info.textContent=e.message}finally{toggle.disabled=false}
  }
  refresh()
- if(p&&active()){
+ const direct=el('button','Checking server sync…')
+ direct.disabled=true
+ box.append(direct)
+ reviewAPI('tracker').then(({enabled})=>{
+   if(!enabled){direct.remove();return}
+   function display(){
+    const on=localStorage.getItem('cutroom:direct')!=='off'&&!active()
+    if(!active())title.textContent=on?'Notion sync · Server enabled':'Notion sync · Off'
+    direct.disabled=!!active()
+    direct.textContent=on?'Stop server sync on this browser':'Enable server sync on this browser'
+   }
+   direct.onclick=()=>{localStorage.setItem('cutroom:direct',localStorage.getItem('cutroom:direct')==='off'?'on':'off');display()}
+   display()
+ }).catch(()=>direct.remove())
+ if(p&&(active()||localStorage.getItem('sync:'+p.id))){
    const retry=el('button','Retry pending sync')
    retry.onclick=()=>task(async()=>{if(!localStorage.getItem('sync:'+p.id)){info.textContent='No pending upload for this project.';return}
      box.closest('dialog')?.close();await automaticDraft(true)})
@@ -119,8 +133,12 @@ function notionTracker(){
  return box
 }
 async function automaticDraft(retry=false){
- const channel=localStorage.getItem(trackerKey)
- if(!channel||!p)return
+ if(!p?.firstCut)return
+ let channel=localStorage.getItem(trackerKey)
+ if(!channel && localStorage.getItem('cutroom:direct')!=='off'){
+   try{if((await reviewAPI('tracker')).enabled)channel='direct'}catch{}
+ }
+ if(!channel){if(retry)msg('Enable Notion sync before retrying.',true);return}
  const pending='sync:'+p.id,version='D1',key='cutroom-link:'+p.id+':'+version
  let data=JSON.parse(localStorage.getItem(key)||'null')
  let draft
@@ -152,9 +170,10 @@ async function automaticDraft(retry=false){
      localStorage.setItem(key,JSON.stringify(draft))
      data=draft
    }
-   await reviewAPI('channel/add',{id:data.key,proof:data.owner},channel)
+   if(channel==='direct')await reviewAPI(data.key+'/tracker',{},data.owner)
+   else await reviewAPI('channel/add',{id:data.key,proof:data.owner},channel)
    localStorage.removeItem(pending)
-   msg('Draft uploaded. Queued for Notion.')
+   msg(channel==='direct'?'Draft saved in Notion.':'Draft uploaded. Queued for Notion.')
  }catch(e){
    if(draft&&!localStorage.getItem(key))await reviewAPI(draft.key+'/abort',{},draft.owner).catch(()=>{})
    alert('Video saved. Automatic sharing incomplete. '+e.message+' Open Links > Notion sync to retry.')

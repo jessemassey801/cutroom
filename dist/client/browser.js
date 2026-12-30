@@ -64,8 +64,8 @@ function transfer(){
 function options(file){
  wait('')
  return new Promise(resolve=>{
- const d=sheet('Prepare transcript','<video id="instantPreview" preload="auto" playsinline controls style="display:block;width:100%;max-height:32vh;background:#080808;border-radius:15px"></video><p id="fileStatus">Opening video on this device…</p><p id="compat" role="status"></p><p id="deviceCheck">Checking local storage and encoders…</p><div id="importSettings"><label>Speech language <select id="lang"><option>English</option><option>Indonesian</option><option>Spanish</option><option>French</option><option>German</option><option>Japanese</option><option>Portuguese</option></select></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" checked id="lastTakeOnly">Keep last matching take · review changed endings</label><label><input id="importFillers" type="checkbox" checked> Cut filler words on import (um, uh, erm)</label><label><input id="importRepeats" type="checkbox" checked> Cut immediate repeats</label><label><input id="importGaps" type="checkbox"> Shorten pauses over 0.6s to 0.30s</label><p>Keep ambiguous phrases for yellow review. Use Clean up to compare takes before applying more cuts.</p><label>Optional timed transcript instead of speech recognition<input id="subs" type="file" accept=".srt,.vtt"></label><div class="row"><button class="primary" id="startSpeech">Start editing</button><button id="cancelImport">Cancel</button></div></div><p id="importProgress" style="white-space:pre-line;line-height:1.8;font-variant-numeric:tabular-nums" role="status" hidden></p>')
- linkFillers($('importFillers'))
+ const d=sheet('Prepare transcript','<video id="instantPreview" preload="auto" playsinline controls style="display:block;width:100%;max-height:32vh;background:#080808;border-radius:15px"></video><p id="fileStatus">Opening video on this device…</p><p id="compat" role="status"></p><p id="deviceCheck">Checking local storage and encoders…</p><div id="importSettings"><label>Speech language <select id="lang"><option>English</option><option>Indonesian</option><option>Spanish</option><option>French</option><option>German</option><option>Japanese</option><option>Portuguese</option></select></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" checked id="lastTakeOnly">Keep last matching take · review changed endings</label><label><input id="importFillers" type="checkbox" checked> Cut filler words on import (um, uh, erm)</label><label><input id="importRepeats" type="checkbox" checked> Cut immediate repeats</label><label><input id="importGaps" type="checkbox" checked> Shorten pauses over 0.6s to '+(defaultGapFrames/30).toFixed(2)+'s</label><p>These settings apply to every new import. Review ambiguous phrases in yellow. Use Clean up to compare takes before applying more cuts.</p><label>Optional timed transcript instead of speech recognition<input id="subs" type="file" accept=".srt,.vtt"></label><div class="row"><button class="primary" id="startSpeech">Start editing</button><button id="cancelImport">Cancel</button></div></div><p id="importProgress" style="white-space:pre-line;line-height:1.8;font-variant-numeric:tabular-nums" role="status" hidden></p>')
+ for(const id of ['lastTakeOnly','importFillers','importRepeats','importGaps']){const input=$(id);input.checked=true;input.disabled=true}
  const v=$('instantPreview'),notice=$('fileStatus'),compat=$('compat')
  let started=false
  $('player')?.pause()
@@ -74,7 +74,7 @@ function options(file){
  $('startSpeech').onclick=()=>{
  started=true;d.oncancel=e=>e.preventDefault()
  $('importSettings').hidden=true;$('importProgress').hidden=false
- resolve({preview,fillers:$('importFillers').checked,repeats:$('importRepeats').checked,pauses:$('importGaps').checked,keepLast:$('lastTakeOnly').checked,language:$('lang').value.toLowerCase(),sub:$('subs').files[0],closeImport})
+ resolve({preview,pauses:true,language:$('lang').value.toLowerCase(),sub:$('subs').files[0],closeImport})
  }
  $('cancelImport').onclick=closeImport;d.addEventListener('close',()=>{if(!started){preview.stop();resolve(null)}})
  })
@@ -326,7 +326,10 @@ function measureSilence(audio,project){
 }
 function quietLevels(rms,project){
  const ranked=rms.slice().sort((a,b)=>a-b)
- const limit=Math.min(.003,(ranked[Math.floor(rms.length*.90)]||0)*.035)
+ // Adapt to steady room tone, but stay well below the loudest speech.
+ const speechLevel=ranked[Math.floor(rms.length*.90)]||0
+ const roomLevel=ranked[Math.floor(rms.length*.12)]||0
+ const limit=Math.min(.012,speechLevel*.16,Math.max(Math.min(.003,speechLevel*.035),roomLevel*1.95))
  const pauses=[]
  if(project)project.edgeQuiet=[]
  let start=0
@@ -533,7 +536,7 @@ function bulkGapDialog(mutate){
  const eligible=gaps.filter(g=>!g.manual&&g.automatic)
  const manual=gaps.filter(g=>g.manual).length
  const longest=eligible.reduce((n,g)=>Math.max(n,g.max),0)
- const initial=p.gapTargetFrames??9
+ const initial=p.gapTargetFrames??(p.gaps?9:defaultGapFrames)
  const limit=Math.max(30,longest,initial)
  const dialog=sheet('Clean gaps',`
  <p>Shorten pauses over 0.6s to the length you choose. Shorter pauses stay unchanged. Automatic edits skip trims under 0.13s within a shot.</p>
@@ -571,8 +574,8 @@ function bulkGapDialog(mutate){
  summary.textContent=changed?changed+(changed===1?' gap':' gaps')+' will change · '+fmt(Math.abs(saved))+'s '+(saved<0?'longer':'shorter'):'No gaps would change.'
  apply.disabled=!changed||p.editedFrames-saved<=0
  }
- for(const n of [0,6,9,15,30]){
- const b=el('button',n?Number(fmt(n))+'s':'0s')
+ for(const n of [0,defaultGapFrames,6,9,15,30]){
+ const b=el('button',n===defaultGapFrames?fmt(n)+'s':Number(fmt(n))+'s')
  b.type='button';b.value=n;b.onclick=()=>preview(n);presets.append(b)
  }
  slider.oninput=()=>preview(Number(slider.value))
@@ -645,7 +648,7 @@ function cleanupDialog(mutate){
  function pauses(){
  if(!dialog.open)return
  const count=transcriptDetails(p).available
- quiet.nextElementSibling.textContent=p.gaps?'Gap settings applied · Adjust in Clean gaps':'Gaps over 0.6s · '+count
+ quiet.nextElementSibling.textContent=p.gaps?'Gap settings applied · Adjust in Clean gaps':'Gaps over 0.6s → '+((p.gapTargetFrames??defaultGapFrames)/30).toFixed(2)+'s · '+count
  quiet.disabled=p.gaps||!count;quiet.checked=!quiet.disabled&&(p.cleanupPauses??false);update()
  }
  const sections=[['filler','Vocal fillers'],['context','Possible fillers · review'],['repeat','Immediate repeats'],['retake','Earlier takes · keep last'],['note','Recording comments']]
@@ -729,7 +732,7 @@ async function guardedWrite(x,expected,media,requireExisting=true,history){
 }
 async function commit(x,media,requireExisting=false,history){
  x.version++;x.updated=Date.now();timeline(x)
- await guardedWrite(x,x.version-1,media,requireExisting,history);resultId=x.id
+ await guardedWrite(x,x.version-1,media,requireExisting,history);window.dispatchEvent(new CustomEvent("cutroomSaved",{detail:x.id}));resultId=x.id
  return x
 }
 function makeCanvas(width,height){return Object.assign(document.createElement('canvas'),{width,height})}
@@ -801,8 +804,7 @@ async function createProject(file,uncut=false){
  if((w.flag&&k>=x.words.length-2)||w.a-prev>16&&!(x.edgeQuiet||[]).some(([a,b])=>a<prev+6&&b>w.a-6))w.checkSpeech=true
  }
  if(choice.pauses&&!x.silences)await scanRecording(file,x)
- applyPlan(x,cleanupRows(x).filter(r=>({retake:choice.keepLast,filler:choice.fillers,repeat:choice.repeats})[r.key]),choice.pauses)
- if(x.words.every(w=>w.cut))x.words.forEach(undoSpeech)
+ cleanFirstCut(x)
  }
  const media=[[x.source,file]]
  if(x.proxy)media.push([x.proxy,proxy.blob])

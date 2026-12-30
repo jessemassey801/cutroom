@@ -1,18 +1,8 @@
-function fillerPreference(){
- try{return localStorage.getItem('cutroom:cutFillers')!=='off'}catch{return true}
-}
-function linkFillers(input){
- input.checked=fillerPreference()
- input.onchange=()=>{
-  try{localStorage.setItem('cutroom:cutFillers',input.checked?'on':'off')}catch{}
-  for(const id of ['importFillers','dropFillers'])if($(id))$(id).checked=input.checked
- }
-}
 function importStrip(parent){
  const bar=el('div',null,'importStrip')
  bar.innerHTML='<button type="button" id="choose">＋ Drop a video here or browse</button><label title="Applies to new transcripts. Ambiguous words stay yellow for review."><input type="checkbox" id="dropFillers"> Cut filler words on import</label>'
  parent.append(bar)
- linkFillers($('dropFillers'))
+ $('dropFillers').checked=true;$('dropFillers').disabled=true
  $('choose').onclick=newVideo
  bar.ondragover=e=>{
   if(!e.dataTransfer.types.includes('Files'))return
@@ -32,7 +22,7 @@ async function importFootage(f){
  const created=await request('upload/new/'+f.name.split('.').pop().toLowerCase(),null,f)
  if(!created?.id)return
  await init(created.id,1)
- await automaticDraft()
+ if(p?.id===created.id && p.firstCut)await automaticDraft()
 }
 function fixSpelling(range,mutate){
  const dialog=sheet('Fix spelling','<p>Correct each word in place. Timing and cuts stay the same.</p><form><div class="spellFields"></div><div class="row"><button type="button">Cancel</button><button class="primary push">Save corrections</button></div></form>')

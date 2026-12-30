@@ -1,3 +1,4 @@
+import {configured,syncReview} from './tracker.js'
 const chunk=8*1024*1024, token=()=>crypto.randomUUID().replaceAll('-','')
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cross-Origin-Resource-Policy':'same-origin'}
 function send(data,status=200){return Response.json(data,{status,headers})}
@@ -136,7 +137,8 @@ async function channel(req,bucket,action){
  }
  return send({events})
 }
-async function serve(req,bucket,url){
+async function serve(req,bucket,url,env){
+ if(url.pathname==='/reviews/tracker' && req.method==='GET')return send({enabled:configured(env)})
  const [, ,id,action,part]=url.pathname.split('/')
  const write=req.method==='POST'
  if(write)check(req.headers.get('x-cutroom')==='review'&&(!req.headers.get('origin')||req.headers.get('origin')===url.origin),'Use Cutroom to send edits',403)
@@ -231,6 +233,12 @@ async function serve(req,bucket,url){
  const s=await object.json()
  const actor=req.headers.get('x-reviewer')||''
  const owner=object.customMetadata.owner===req.headers.get('x-owner')
+ if(write&&action==='tracker'){
+  check(owner && req.headers.get('origin')===url.origin,'Review owner required',403)
+  check(configured(env),'Configure the private Notion connection first.',503)
+  try{return send(await syncReview(env,url.origin,s.root||id,s.title))}
+  catch{return send({error:'Notion sync failed. Check access to the tracker and retry.'},502)}
+ }
  if(write&&action==='verify'){check(owner,'Owner required',403);return send({version:s.version,root:s.root||id})}
  if(write){
  const d=await json(req)
@@ -249,8 +257,10 @@ async function serve(req,bucket,url){
  s.canUndo=ownUndo(s,actor)>=0;delete s.undo;delete s.versions
  return send(s)
 }
+import {devices} from './devices.js'
 export default {async fetch(req,env){
  const url=new URL(req.url)
+ if(url.pathname.startsWith('/reviews/devices/'))return devices(req,env.BUCKET,url).catch(()=>new Response(null,{status:503}))
  if(!url.pathname.startsWith('/reviews/'))return env.ASSETS?env.ASSETS.fetch(req):new Response('Missing asset',{status:404})
- try{return await serve(req,env.BUCKET,url)}catch(e){return send({error:e.status?e.message:'Could not complete review request. Please retry.'},e.status||500)}
+ try{return await serve(req,env.BUCKET,url,env)}catch(e){return send({error:e.status?e.message:'Could not complete review request. Please retry.'},e.status||500)}
 }}

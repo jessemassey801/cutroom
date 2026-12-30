@@ -14,6 +14,7 @@ function mountReview(root=document,owner=null){
  const now=()=>owner?owner.time():v.currentTime
  const connected=()=>!owner||root.host.isConnected
  const events=embedded?root:document
+ root.getElementById('body') && (root.getElementById('body').reviewSaving=()=>busy)
  const main=root.querySelector('main')
  if(embedded)root.showDecision=result=>{
  if(!connected()||!state)return
@@ -279,7 +280,7 @@ for(const type of ['cut','keep','edit','undo','reset'])$(type).onclick=()=>{
 events.addEventListener("keydown",e=>{
  if(local||!state||e.target.matches('input,textarea,select,video'))return
  if(e.target.matches('button')&&e.key===' ')return
- if(e.key===' '){e.preventDefault();$('play').click()}
+ if(e.key===' '&&!embedded&&!e.isComposing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){e.preventDefault();if(!e.repeat)$('play').click()}
  if(e.key==='Delete')$('cut').click()
  if(e.key==='Escape'){from=to=-1;select()}
 })
